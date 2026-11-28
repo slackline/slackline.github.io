@@ -1,0 +1,15 @@
+:PROPERTIES:
+:ID:       be9a23b9-8433-4631-8156-1cf77be5ce19
+:mtime:    20261128203756 20261128191353
+:ctime:    20261128191353
+:END:
+#+TITLE: Home Assistant Energy Manager
+#+DATE: [2026-11-28 Sat]
+#+FILETAGS: :homeassistant:linux:foss:homeautomation:solar:sigenergy:
+
+"/A Home Assistant custom integration for price-optimized home energy management: home battery scheduling, EV charging
+and solar — built around [[https://www.home-assistant.io/integrations/nordpool/][Nordpool]] electricity prices./"
+
+* Links
+
++ [[https://github.com/jyourstone/energy_manager/][Energy Manager]]

@@ -1,0 +1,12 @@
+:PROPERTIES:
+:ID:       4a4656a1-ec13-41d4-9f6c-2a48bc4d1fcb
+:mtime:    20261128203727
+:ctime:    20261128203727
+:END:
+#+TITLE: Home Assistant Sigenergy Total Control
+#+DATE: [2026-11-28 Sat]
+#+FILETAGS: :homeassistant:linux:foss:homeautomation:solar:sigenergy:
+
+* Links
+
++ [[https://github.com/mbsintegrations/HomeAssistant-Sigenergy-TC][Sigenergy Total Control]]

@@ -1,0 +1,14 @@
+:PROPERTIES:
+:ID:       337e34e8-0a7a-4d20-ae85-60440b5bd86b
+:mtime:    20261128191158
+:ctime:    20261128191158
+:END:
+#+TITLE: Home Assistant Sigenergy Flowcard
+#+DATE: [2026-11-28 Sat]
+#+FILETAGS: :homeassistant:solar:homeautomation:foss:linux:
+
+Simple to install and just provides a summary of your energy usage in Home Assistant via a Dashboard.
+
+* Links
+
++ [[https://github.com/jyavenard/sigenergy-flow-card/][Sigenergy Flowcard]]
