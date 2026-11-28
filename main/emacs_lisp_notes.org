@@ -1,0 +1,38 @@
+:PROPERTIES:
+:ID:       fad280f7-e147-4ad3-bd51-0f2aee6bbbf3
+:mtime:    20261128091238
+:ctime:    20261128091238
+:END:
+#+TITLE: Emacs Lisp Notes
+#+DATE: [2026-11-28 Sat]
+#+FILETAGS: :emacs:lisp:programming:
+
+* Loops
+
+** ([[help:while][while]] COND)
+
+** ([[help:dolist][dolist]] (VAR LIST [RESULT]) BODY...)
+
+This is the equivalent of a ~for ...~ loop as it iterates over each element in a list.
+
+#+CAPTION: Python
+#+begin_example python
+list = [1, 2, 3]
+for x in list:
+    print(x**2)
+#+end_example
+
++ Remember to prevent the first element of a list being interpreted as a function you have to preceed it with ~'(...)~.
++ ~message~ expects a string and so we have to interpolate the result.
++ Results are printed to /Messages/ and because values are over-written then unless you have _really_ good eyesight you won't see the first two results as they flash by and will only see the last ~9~!
+
+#+CAPTION: Emacs Lisp
+#+begin_example elisp
+(dolist (x '(1 2 3))
+    (message "%d" (* x x))
+)
+#+end_example
+
+* ([[help:message][message]] FORMAT-STRING &rest ARGS)
+
+Always expects a string, if the result of ARGS is numeric you must convert it to a string with ~"%d"~.

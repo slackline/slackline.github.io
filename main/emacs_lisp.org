@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       708f5d99-6040-4306-a323-306d39ce45c3
-:mtime:    20251226070727 20251119213506 20250929212803 20250623233720 20250528230955 20250413173540 20250205224152 20241206212307 20241203232124 20241203220011 20240715163129 20240709204003 20240611153339 20240331202209 20240225185002 20240206201930 20240118162910 20231113221350 20230621183025 20230511204503 20230215095632 20230129085036 20230114084505 20230103103311 20221209211925
+:mtime:    20261128203805 20251226070727 20251119213506 20250929212803 20250623233720 20250528230955 20250413173540 20250205224152 20241206212307 20241203232124 20241203220011 20240715163129 20240709204003 20240611153339 20240331202209 20240225185002 20240206201930 20240118162910 20231113221350 20230621183025 20230511204503 20230215095632 20230129085036 20230114084505 20230103103311 20221209211925
 :ctime:    20221209211925
 :END:
 #+TITLE: Emacs Lisp
@@ -11,93 +11,9 @@ Emacs LISP is a [[id:ea1499ab-dab2-49b1-8479-cb5a2fbd38bc][Programming]] languag
 Emacs itself. The easiest way of getting started with Emacs is to use the built-in /An Introduction to Programming in
 Emacs Lisp/ that is available from within Emacs using ~C-h i m Emacs Lisp Intro~
 
-* [[https://www.gnu.org/software/emacs/manual/html_node/eintr/index.html][An Introduction to Programming in Emacs Lisp]]
-
-** [[https://www.gnu.org/software/emacs/manual/html_node/eintr/List-Processing.html][Chapter 1 - List Processing]]
-
-*** Syntax
-+ A list is anything in parentheses.
-+ Lists consist of atoms, indivisible units, separated by white space.
-+ /symbolic expressions/ (/s-expressions/ or /sexp/) are the printed representation of atoms and lists.
-+ The first element of a list is treated as a function e.g. in ~(+ 21 34)~ the ~+~ is a function (for addition) and it
-  acts on the remaining elements of the list.
-+ Prefixing a list  with a single quote ~'~ (~'(something else in a list)~) prevents the first element of the list being
-  treated as a function.
-+ Evaluating a list where the first element isn't a function (e.g. ~(not a list that begins with a function)~) results
-  in an error and the debugger is started automatically.
-+ If a symbol (typically an atom in a list) is not a function then the place it should hold the details of the function
-  is "void" hence the ~void-function~ error message.
-+ The list ~(+ 21 34)~ the ~+~ is a function and has a set of instructions associated with it that tell the interpreter
-  what to do with the remainder of the list.
-
-*** Lisp Interpreter
-
-Works from left to right and...
-
-1. Looks for quote at start, if found returns the list.
-2. Looks for function associated with first element (atom) of the list, if found carries out the instructions.
-3. If 1. and 2. are not met an error message is printed (and the debugger may be started).
-
-The result of evaluation are that a value is returned, or some other side-effect takes place (e.g. copying
-files). Printing the results is considered a side-effect but one that is widely used.
-
-+ Nested or "inner" lists are evaluated first and their returned value used in the outer list.
-+ You can evaluate the nested list in place and see its returned value by placing the cursor after the closing
-  parentheses.
-+ You can evaluate numbers.
-
-**** Exceptions
-
-+ Lisp interpreter can evaluate symbols that are not quoted or lack parentheses and treats these as "variables".
-+ Some functions don't behave the same as other functions.
-+ Macros aren't functions they translate a Lisp expression into another expression that is evaluated instead.
-+ If the first argument of a list is itself a list it is evaluated first.
-
-*** Variables
-
-+ Symbols can have either a function definition attached or a value, or both.
-+ Having a value associated with a symbol is what makes it a variable.
-+ To find the value associated with a variable simply evaluate it.
-+ You can set the value of a variable(/symbol) using ~setq~, remembering that we place the function first in parentheses
-  followed by the symbol and then a quoted list we can.
-
-#+begin_src elisp
-  (setq our_cats '(george cali carrot coco))
-#+end_src
-
-...sets ~our_cats~ to be the list. After evaluating you can check the value of ~our_cats~.
-
-**** Errors with Symbols/Variables
-
-+ If you try to evaluate a variable as a function when it has no function associated with it a ~void-function~ error is
-  raised and the debugger entered. This can easily happen if the variable/symbol is the first argument within
-  parentheses.
-+ Similarly if you attempt to evaluate a symbol that has a function but no value associated with it you will see a
-  ~void-variable~ error is raised.
-
-* [[https://protesilaos.com/emacs/emacs-lisp-elements#h:evaluate-emacs-lisp][Emacs Lisp Elements]]
-
-+ Everything in Emacs is a list and these are delimited by parentheses ~(...)~.
-+ The first element of a list is a function call, followed by it's arguments. ~(defun <function-name> (...)
-  "<docstring>" ...)~  defines a new function with ~<function-name>~, a list of arguments ~(...)~, a ~"<docstring>"~ and
-  then the actions to take.
-+ Lists can also be *data* in which case it is prefixed with a single quote ~'("item1" "item2" "item3" ...)~
-+ Confusingly in Emacs Lisp you can use the same name twice, once to define a function, and again to define a
-  variable/list.
-
-#+begin_example
-;; Assign to a variable
-(defvar my-name "Name")
-(my-name) ;; Gives an error as can't evaluate a string
-my-name ;; Prints 'Name'
-;; Assign to a function
-(defun my-name nil
-  "I am a function that returns this string")
-(my-name) ;; Prints the docstring
-"I am a function that returns this string"
-
-#+end_example
-
++ [[id:f2d6e8f5-f6ec-44f1-b945-3208c808e390][An Introduction to Programming in Emacs Lisp]]
++ [[id:a1f09ff8-9ef2-46a7-b26e-6f7f707ca682][Emacs Lisp Elements]]
++ [[id:fad280f7-e147-4ad3-bd51-0f2aee6bbbf3][Notes]]
 
 * Commands
 
@@ -109,7 +25,7 @@ my-name ;; Prints 'Name'
 ** Back Ticks and Commas
 
 Backticks (~`~) allow you to selectively evaluate sections of a list that are preceded with a comma (~,~). The list ~`(1
-2 (3 +4))~ and ~'(1 2 (3 + 4))~ both return nothing as they are not evaluated, but ~`(1 2 ,(3 + 4))~ returns ~`(1 2 7)~
+2 (+ 3 4))~ and ~'(1 2 (+ 3  4))~ both return nothing as they are not evaluated, but ~`(1 2 ,(+ 3 4))~ returns ~`(1 2 7)~
 as the list after the comma is evaluated (but only if a back-tick is used) ([[https://fosstodon.org/@dliden@emacs.ch/111884927150599744][source]] / [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Backquote.html][manual]]).
 
 * Links

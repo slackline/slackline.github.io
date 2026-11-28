@@ -1,0 +1,31 @@
+:PROPERTIES:
+:ID:       a1f09ff8-9ef2-46a7-b26e-6f7f707ca682
+:mtime:    20261128090614
+:ctime:    20261128090614
+:END:
+#+TITLE: Emacs Lisp Elements
+#+DATE: [2026-11-28 Sat]
+#+FILETAGS: :emacs:lisp:programming:tutorial:
+
+[[https://protesilaos.com/emacs/emacs-lisp-elements#h:evaluate-emacs-lisp][Emacs Lisp Elements]]
+
++ Everything in Emacs is a list and these are delimited by parentheses ~(...)~.
++ The first element of a list is a function call, followed by it's arguments. ~(defun <function-name> (...)
+  "<docstring>" ...)~  defines a new function with ~<function-name>~, a list of arguments ~(...)~, a ~"<docstring>"~ and
+  then the actions to take.
++ Lists can also be *data* in which case it is prefixed with a single quote ~'("item1" "item2" "item3" ...)~
++ Confusingly in Emacs Lisp you can use the same name twice, once to define a function, and again to define a
+  variable/list.
+
+#+begin_example
+;; Assign to a variable
+(defvar my-name "Name")
+(my-name) ;; Gives an error as can't evaluate a string
+my-name ;; Prints 'Name'
+;; Assign to a function
+(defun my-name nil
+  "I am a function that returns this string")
+(my-name) ;; Prints the docstring
+"I am a function that returns this string"
+
+#+end_example
