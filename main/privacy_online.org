@@ -1,0 +1,26 @@
+:PROPERTIES:
+:ID:       891818c6-3199-4366-8942-c893d4af7b37
+:mtime:    20261129174222
+:ctime:    20261129174222
+:END:
+#+TITLE: Privacy Online
+#+DATE: [2026-11-29 Sun]
+#+FILETAGS: :privacy:encryption:dns:adblock:
+
+Privacy is important, its protected in the United Nations [[https://www.un.org/en/about-us/universal-declaration-of-human-rights][Universal Declaration of Human Rights]] Article 12
+
+#+begin_quote
+
+*Article 12*
+
+No one shall be subjected to arbitrary interference with his privacy, family, home or correspondence, nor to attacks upon his honour and reputation. Everyone has the right to the protection of the law against such interference or attacks.
+#+end_quote
+
+There are many levels at which privacy can be invaded and in turn protected, DNS, router, browser, mobile, messaging and
+email so my notes are spread over several pages and include encryption with GnuPG .
+
++ [[id:b42a1bca-3f0f-4bcc-b1c5-6d1b498fd6a0][DNS]]
++ [[id:a120ecf3-70bb-46e7-9709-37dc59db883c][Privacy Tracking]]
++ [[id:9d2c6c89-0a9c-4671-9313-f44db3daff2c][Ad-blocking and Privacy]]
++ [[id:b5000932-0fec-4353-acc4-0cb02127c9ac][Privacy and Encryption]]
++ [[id:ce08bd82-0146-49cb-8a64-048ffe7210f2][GnuPG]]

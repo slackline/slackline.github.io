@@ -1,0 +1,13 @@
+:PROPERTIES:
+:ID:       b42a1bca-3f0f-4bcc-b1c5-6d1b498fd6a0
+:mtime:    20261129174051
+:ctime:    20261129174051
+:END:
+#+TITLE: Privacy DNS
+#+DATE: [2026-11-29 Sun]
+#+FILETAGS: :privacy:browsing:dns:encryption:
+
+
+* Links
+
++ [[https://github.com/hagezi/dns-servers][hagezi/dns-servers: HaGeZi DNS: Free, Non-Commercial EU Public DNS Servers]]
