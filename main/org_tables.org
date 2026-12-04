@@ -1,5 +1,7 @@
 :PROPERTIES:
 :ID:       ee8d8d5b-776c-493a-846c-fe4a80a37ef3
+:mtime:    20261202075748
+:ctime:    20261202075748
 :END:
 #+TITLE: Org Tables
 #+FILETAGS: :orgmode:tables:formulae:
@@ -16,6 +18,14 @@
 
 - Sum a column with ~@#$#=vsum(@#..@#)~
 
+* Wrap long tables (or not!)
+
+Wrapping long tables makes them harder to read, this can be avoided though : [[https://emacs.stackexchange.com/a/78965][How to not auto-fill tables]].
+
 * Links
 
 + [[https://orgmode.org/worg/org-tutorials/org-spreadsheet-intro.html][Org as a spreadsheet system: a short introduction]]
++ [[https://emacs.stackexchange.com/a/78965][How to not auto-fill tables]]
++ [[https://jherrlin.github.io/posts/emacs-orgmode-tables/][Emacs Org mode tables | jherrlin]]
++ [[https://sachachua.com/blog/2015/01/getting-data-org-mode-tables/][Getting data from Org Mode tables :: Sacha Chua]]
++ [[https://yiufung.net/post/org-mode-hidden-gems-pt2/][Org-mode Hidden Gems - 02 Tables]]
