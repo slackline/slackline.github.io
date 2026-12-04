@@ -1,10 +1,40 @@
 :PROPERTIES:
 :ID:       1da758b4-1a3c-4807-8cb3-f8446adde343
-:mtime:    20240121113722
+:mtime:    20261201110109 20240121113722
 :ctime:    20240121113722
 :END:
 #+TITLE: Python Matplotlib
 #+FILETAGS: :python:matplotlib:plotting:visualisation:graphics:
+
+* Tips and Tricks
+
+** Suppress Errors when not viewing images
+
+If you are not actively viewing Matplotlib images in the code you have written you may see the following error messages
+on running your code.
+
+#+begin_example sh
+Exception ignored in atexit callback: <bound method Gcf.destroy_all of <class 'matplotlib._pylab_helpers.Gcf'>>
+Traceback (most recent call last):
+  File "/home/neil/work/git/hub/AFM-SPM/AFMSlicer/ns-rse/143-remove-noise/.venv/lib/python3.11/site-packages/matplotlib/_pylab_helpers.py", line 83, in destroy_all
+    manager.destroy()
+  File "/home/neil/work/git/hub/AFM-SPM/AFMSlicer/ns-rse/143-remove-noise/.venv/lib/python3.11/site-packages/matplotlib/backends/_backend_tk.py", line 646, in destroy
+    self.window.update()
+  File "/home/neil/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/tkinter/__init__.py", line 1372, in update
+    self.tk.call('update')
+RuntimeError: main thread is not in main loop
+#+end_example
+
+This is because the default TK GUI backend is being used. To avoid it set the backend to one of the [[https://matplotlib.org/stable/users/explain/figure/backends.html#static-backends][static backends]]
+before importing ~pyplot~
+
+ #+begin_example
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+ #+end_example
+
+Make sure to ~plt.close()~ after every ~plt.savefig()~ / ~plt.imsave()~ too.
 
 * Links
 
