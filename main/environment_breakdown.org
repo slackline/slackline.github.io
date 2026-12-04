@@ -1,0 +1,14 @@
+:PROPERTIES:
+:ID:       b248dfb5-d84f-423e-9c4d-a577ec07ed04
+:mtime:    20261204100407
+:ctime:    20261204100407
+:END:
+#+TITLE: Environment Breakdown
+#+DATE: [2026-12-04 Fri]
+#+FILETAGS: :environment:breakdown:catastrophe:
+
+* Links
+
+** Monbiot
+
++ [[https://www.theguardian.com/commentisfree/2026/apr/23/catastrophic-climate-event-scientists-atlantic-system-collapse-billionaire-existential-crisis][A catastrophic climate event is upon us. Here is why you’ve heard so little about it]]

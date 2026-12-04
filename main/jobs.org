@@ -1,16 +1,24 @@
 :PROPERTIES:
 :ID:       723b9b81-5718-4981-a1c9-bde52377458c
-:mtime:    20260907194406 20231102200553
+:mtime:    20261202130239 20260907194406 20231102200553
 :ctime:    20231102200553
 :END:
 #+TITLE: Jobs
 #+FILETAGS: :jobs:work:career:
+
+* Specifics
+
+| Name | Jobs Page                             | Notes                                                   |
+|------+---------------------------------------+---------------------------------------------------------|
+| BAS  | https://www.bas.ac.uk/jobs/vacancies/ | RSEs definitely employed (know two based in Sheffield!) |
+|      |                                       |                                                         |
 
 * Links
 
 ** Useful Places Jobs are Advertised
 
 + [[https://opensourcejobhub.com/][Open Source JobHub]]
++ [[https://jessica.tech/blog/][Jessica Tech Blog]] posts summaries of jobs in open and/or community tech projects every month.
 
 ** Tools for job hunting
 
