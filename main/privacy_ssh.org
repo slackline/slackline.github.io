@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       ae1e9b97-feb0-4f1a-b804-b89edaf5a790
-:mtime:    20250618091212 20250406203702 20241221202607 20240214212843 20240124091633 20231121210648
+:mtime:    20261205081323 20250618091212 20250406203702 20241221202607 20240214212843 20240124091633 20231121210648
 :ctime:    20231121210648
 :END:
 #+TITLE: SSH
@@ -38,3 +38,7 @@ Make the following changes to help improve security on your server.
 + [[https://blog.g3rt.nl/upgrade-your-ssh-keys.html][Upgrade your SSH keys! · blog.g3rt.nl]] good article on ~ed25519~
 + [[https://jpmens.net/2026/04/03/ssh-certificates-the-better-ssh-experience/][Jan-Piet Mens :: SSH certificates: the better SSH experience]]
 + [[https://linuxize.com/post/ssh-hardening-best-practices/][SSH Hardening Guide: Best Practices for Linux Servers | Linuxize]]
+
+** Problems
+
++ <2026-12-04 Fri> [[https://jasperbernaers.com/rsa-2048-ai-rumor-what-we-know/][Is RSA-2048 Broken? What We Know After the AI-Lab Rumor | Jasper Bernaers]]
