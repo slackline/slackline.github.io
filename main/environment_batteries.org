@@ -1,0 +1,13 @@
+:PROPERTIES:
+:ID:       fd3c7303-6508-4778-9858-a5c8e4550466
+:mtime:    20261205205011
+:ctime:    20261205205011
+:END:
+#+TITLE: Energy : Batteries
+#+DATE: [2026-12-05 Sat]
+#+FILETAGS: :environment:climate:renewable:energy:
+
+
+* Links
+
++ [[https://www.rnz.co.nz/news/science-and-technology/3030676/vodka-to-vinegar-kiwi-firm-s-liquid-battery-aims-to-kill-diesel]['Vodka to vinegar': Kiwi firm's liquid battery aims to 'kill diesel' | RNZ]]
