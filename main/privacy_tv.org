@@ -1,0 +1,18 @@
+:PROPERTIES:
+:ID:       e6659554-f6ca-4102-99a3-dda92f6c6c0a
+:mtime:    20261207233919
+:ctime:    20261207233919
+:END:
+#+TITLE: Privacy TV
+#+DATE: [2026-12-07 Mon]
+#+FILETAGS: :privacy:tracking:adverts:blocking:networking:
+
+
+* Links
+
++ [[https://blog.includesecurity.com/2026/06/the-smart-tv-in-your-livingroom-is-a-node-in-the-aiscraping-economy/][The Smart TV in Your LivingRoom Is a Node in the AIScraping Economy - Include Security Research Blog]]
++ [[https://www.tomshardware.com/service-providers/tv-providers/researcher-exposes-how-hisense-smart-tvs-fingerprint-what-you-watch-every-2-7-seconds-from-ps5-games-to-google-tv-even-with-personalized-ads-disabled-units-send-72-bit-audio-codes-and-permanent-device-ids-to-nexxen][Researcher exposes how Hisense smart TVs fingerprint what you watch every 2.7 seconds | Tom's Hardware]]
+
+** HiSense
+
++ [[https://github.com/gwerneckp/vidaa-tv-spyware][gwerneckp/vidaa-tv-spyware: What my Hisense VIDAA TV does in the background: ACR viewing tracking, decoded and captured, and how to turn it off]]

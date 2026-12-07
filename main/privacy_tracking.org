@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       a120ecf3-70bb-46e7-9709-37dc59db883c
-:mtime:    20261012124144 20260906212602 20260906080943 20251101122550 20251021220436 20251017002846 20250724130645 20250624075952 20250611145118
+:mtime:    20261207233924 20261012124144 20260906212602 20260906080943 20251101122550 20251021220436 20251017002846 20250724130645 20250624075952 20250611145118
 :ctime:    20250611145118
 :END:
 #+TITLE: Privacy Tracking
@@ -10,6 +10,7 @@
 + [[id:4bf55339-3c19-4794-ad41-1752e77755bd][Virtual Private Networks]]
 + [[id:143e393e-ab25-48ea-9aa5-908a68965839][Cloud Services]]
 + [[id:844a7c57-3be5-4741-8ecc-ec15689d2062][GDPR]]
++ [[id:e6659554-f6ca-4102-99a3-dda92f6c6c0a][Privacy TV]]
 
 * uBlockOrigin
 
@@ -38,7 +39,7 @@ Useful video from Proton [[https://www.youtube.com/watch?v=WJ8clVdaRKA][How Goog
 
 * Protection
 
-** Android
+[[id:e6659554-f6ca-4102-99a3-dda92f6c6c0a][privacy_tv]]** Android
 
 + [[https://nooneshappy.com/article/native-apps-should-be-avoided-whenever-possible/][Native Apps Should Be Avoided Whenever Possible — No One's Happy]]
 w
