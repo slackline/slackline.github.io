@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       749d5f0f-09bd-47a8-a351-2432f38ff3d9
-:mtime:    20241017105109
+:mtime:    20261207115803 20241017105109
 :ctime:    20241017105109
 :END:
 #+TITLE: SQLite3
@@ -36,3 +36,7 @@ SELECT * FROM <table_name> [WHERE <column> = ""];
 #+begin_src sql
 PRAGMA table_info(<table_name>);
 #+end_src
+
+* Links
+
++ [[https://hackernoon.com/the-last-human-release-of-sqlite][The Last Human Release of SQLite | HackerNoon]]

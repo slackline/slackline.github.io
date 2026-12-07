@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       b5000932-0fec-4353-acc4-0cb02127c9ac
-:mtime:    20251222225813 20251208204204 20251102212928 20250926101453 20250815001707 20250812235224 20250731062327 20250730233619 20250613202249 20250217215737 20250113132748 20241229195114 20240716155322 20240323194442 20240301231300 20240122165548 20240107095430 20231221072710 20231211080603 20231121210843
+:mtime:    20261207154505 20251222225813 20251208204204 20251102212928 20250926101453 20250815001707 20250812235224 20250731062327 20250730233619 20250613202249 20250217215737 20250113132748 20241229195114 20240716155322 20240323194442 20240301231300 20240122165548 20240107095430 20231221072710 20231211080603 20231121210843
 :ctime:    20231121210843
 :END:
 #+TITLE: Privacy and Encryption
@@ -17,6 +17,14 @@ Privacy is important, it underpins free speech, but many chose to sacrifice thei
 + [[id:a120ecf3-70bb-46e7-9709-37dc59db883c][Privacy Tracking]]
 + [[id:315e51e1-9ad0-469a-a434-9ed9288889bb][Proton]]
 + [[id:cd5bb3a9-1e11-4856-baa0-09f81f501718][Session]]
+
+* Encryption is broken! (maybe)
+
+In 2026-12 it was suggested that eliptic curve keys might be insecure. An overview is [[https://www.techdirt.com/2026/12/04/encryption-is-having-its-y2k-moment-except-the-deadline-keeps-moving-up/][here]] (archived too)
+
+Thus we should move our personal SSH keys to be resistant and a useful article [[https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys][How to find and upgrade SSH and PGP keys
+using P‑256, ED25519, and Curve25519 — Seth Larson]].
+
 
 * Software
 
@@ -65,3 +73,8 @@ Privacy is important, it underpins free speech, but many chose to sacrifice thei
 
 + [[https://www.youtube.com/watch?v=1V-MEDzZEjY][You NEED to Change These iPhone Settings!]]
 + [[https://www.youtube.com/watch?v=JX26Va3hCes][How to Take Back Your Privacy on iPhone - YouTube]]
+
+** Encryption broken
+
++ [[https://www.techdirt.com/2026/12/04/encryption-is-having-its-y2k-moment-except-the-deadline-keeps-moving-up/][Encryption Is Having Its Y2K Moment. Except The Deadline Keeps Moving Up.]]
++ [[https://www.eff.org/deeplinks/2026/04/yikes-encryptions-y2k-moment-coming-years-early][Yikes, Encryption’s Y2K Moment is Coming Years Early | Electronic Frontier Foundation]]

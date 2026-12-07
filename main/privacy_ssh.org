@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       ae1e9b97-feb0-4f1a-b804-b89edaf5a790
-:mtime:    20261205081323 20250618091212 20250406203702 20241221202607 20240214212843 20240124091633 20231121210648
+:mtime:    20261207154342 20261204172035 20250618091212 20250406203702 20241221202607 20240214212843 20240124091633 20231121210648
 :ctime:    20231121210648
 :END:
 #+TITLE: SSH
@@ -31,6 +31,13 @@ Make the following changes to help improve security on your server.
 - ~X11Forwarding false~
 
 * Forwarding
+
+* Updating
+
+In 2026-12 it was suggested that eliptic curve keys might be insecure. An overview is [[https://www.techdirt.com/2026/12/04/encryption-is-having-its-y2k-moment-except-the-deadline-keeps-moving-up/][here]] (archived too)
+
+Thus we should move our personal SSH keys to be resistant and a useful article [[https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys][How to find and upgrade SSH and PGP keys
+using P‑256, ED25519, and Curve25519 — Seth Larson]].
 
 * Links
 
