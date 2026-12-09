@@ -1,0 +1,18 @@
+:PROPERTIES:
+:ID:       9b16313f-3da5-4355-94c5-0b8bc5749d95
+:mtime:    20261209154752
+:ctime:    20261209154752
+:END:
+#+TITLE: C Programming
+#+DATE: [2026-12-09 Wed]
+#+FILETAGS: :c:programming:
+
+* Language Server
+
+I discovered [[https://docs.clice.io/clice/][clice]] which works with [[https://docs.clice.io/clice/guide/editors#emacs][Emacs]] [[id:04868965-8413-4d9d-8ecc-573570fec5b1][LSP Mode]]. It requires a ~compile_commands.json~ at the root of the project directory
+and the particular project I was working with didn't have one. It can be generated using ~bear~.
+
+#+begin_example
+./configure
+bear -- make
+#+end_example
