@@ -12,3 +12,6 @@ video/
 
 # exported files
 main/export/
+
+# Specific excludes
+ssh_upgrade_systems.org
