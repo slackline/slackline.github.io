@@ -1,0 +1,33 @@
+:PROPERTIES:
+:ID:       9231d2cd-0d2d-41d3-99a7-87ec2b794b4f
+:mtime:    20261210233746
+:ctime:    20261210233746
+:END:
+#+TITLE: Python Pydantic
+#+DATE: [2026-12-10 Thu]
+#+FILETAGS: :python:typing:pydantic:
+
+[[https://pydantic.dev/][Pydantic]] is a method of defining classes (Models or Dataclasses) that have [[id:3f19e1ef-e5c4-45f1-822f-8d4d834acdbd][typed]] attributes stating what type of
+data/class they should be. This saves the need of having to validate input and means errors are captured much earlier
+when writing, refactoring and running code, providing you then consistently apply type-hints across your code base
+(type-checkers such as ~mypy~ and ~ty~ help massively!).
+
+* Topics
+
++ Base Models
++ Dataclasses
++ YAML
+
+* Numpydantic
+
+One of the shortcomings of Pydantic is that it doesn't have native support for [[id:d7b0fb90-d668-4e31-bc2d-305f6ee14fc9][Numpy]] data structures which is a shame as
+they are really common. Enter  [[https://numpydantic.readthedocs.io/en/latest/][Numpydantic 2.0]] which solves this problem.
+
+
+* Links
+
+** Numpydantic
+
++ [[https://joss.theoj.org/papers/10.21105/joss.11097][Journal of Open Source Software: Numpydantic: Static and dynamic array constraint validation for data standards and working programmers]]
++ [[https://github.com/p2p-ld/numpydantic][p2p-ld/numpydantic: Type annotations for specifying, validating, and serializing arrays with arbitrary backends in Pydantic (and beyond)]]
++ [[https://numpydantic.readthedocs.io/en/latest/][numpydantic 2.0.2 documentation]]
