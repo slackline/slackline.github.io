@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       ae1e9b97-feb0-4f1a-b804-b89edaf5a790
-:mtime:    20261208000139 20261207154342 20261204172035 20250618091212 20250406203702 20241221202607 20240214212843 20240124091633 20231121210648
+:mtime:    20261210095121 20261208000139 20261207154342 20261204172035 20250618091212 20250406203702 20241221202607 20240214212843 20240124091633 20231121210648
 :ctime:    20231121210648
 :END:
 #+TITLE: SSH
@@ -38,31 +38,13 @@ thought.
 The advice was to move forward with using post-quantum keys as quickly as possible as the eliptic curve (originally suggested
 above) was no longer secure.
 
-
-** Generating new keys
-
-#+begin_example shell
-ssh-keygen -t mldsa44-ed25519 -a 100
-ssh-keygen -t ecdsa -b 384 -a 100
-#+end_example
-
-** SSH Config
-
-Add the following to ~~/.ssh_config~ for each host to force usage.
-
-#+begin_example
-Host *
-   ...
-   KeyExchange mlkem768x25519-sha256
-#+end_example
-
+I made some general notes on [[id:1b935801-c194-4efa-9e13-a43e003d444e][upgrading]] and kept a record of my [[id:11f8a078-b875-464e-9c72-c5eb2f4246f2][SSH Upgrade Systems]] process.
 
 * Updating
 
 In 2026-12 it was suggested that eliptic curve keys might be insecure. An overview is [[https://www.techdirt.com/2026/12/04/encryption-is-having-its-y2k-moment-except-the-deadline-keeps-moving-up/][here]] (archived too)
 
-Thus we should move our personal SSH keys to be resistant and a useful article [[https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys][How to find and upgrade SSH and PGP keys
-using P‑256, ED25519, and Curve25519 — Seth Larson]].
+Thus we should move our personal SSH keys to be resistant and a useful article
 
 * Links
 

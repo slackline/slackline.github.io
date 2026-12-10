@@ -1,0 +1,82 @@
+:PROPERTIES:
+:ID:       1b935801-c194-4efa-9e13-a43e003d444e
+:mtime:    20261210095058
+:ctime:    20261210095058
+:END:
+#+TITLE: SSH Upgrade
+#+FILETAGS: :privacy:ssh:security:linux:
+
+* OpenSSH server
+
+** Check what host keys are in use
+
+#+begin_example
+ssh-keyscan -p <PORT> <IP_ADDRESS|HOST>
+#+end_example
+
+** Check what keys are supported
+
+#+begin_example
+ssh -Q HostKeyAlgorithms
+ssh -Q KexAlgorithms
+#+end_example
+
+** Generate secure keys
+
+#+begin_example
+
+#+end_example
+
+** Set ~HostKey~
+
+In ~/etc/sshd/sshd_config~ select which ~HostKey~ is to be used, comment out others to reduce attack service and prevent
+insecure keys from being used.
+
+#+begin_example config
+#HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+#HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
+#+end_example
+
+** Set ~KexAlgorithms~
+
+#+begin_example
+KexAlgorithms mlkem768x25519-sha256
+#+end_example
+
+** Validate Configuration
+
+#+begin_example
+/usr/sbin/sshd -t
+#+end_example
+
+* OpenSSH client
+
+** Generating new keys
+
+#+begin_example shell
+ssh-keygen -t mldsa44-ed25519 -a 100
+ssh-keygen -t ecdsa -b 384 -a 100
+#+end_example
+
+** SSH Config
+
+In ~~/.ssh_config~ for each host you have updated the OpenSSH server you need to set the ~HostKey~ and ~KeyExchange~
+values to match those you selected.
+
+#+begin_example
+Host *
+   ...
+   KeyExchange mlkem768x25519-sha256
+#+end_example
+
+
+* My Systems
+
+I keep notes on my [[id:11f8a078-b875-464e-9c72-c5eb2f4246f2][upgrading my systems]].
+
+* Links
+
++ [[https://wiki.gentoo.org/wiki/SSH][SSH - Gentoo wiki]]
++ [[https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys][How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519 — Seth Larson]].
