@@ -1,0 +1,56 @@
+:PROPERTIES:
+:ID:       bbd745a4-0b65-46ea-ac0f-48a7338ac589
+:mtime:    20261214112928 20261211121855
+:ctime:    20261211121855
+:END:
+#+TITLE: Claude
+#+DATE: [2026-12-11 Fri]
+#+FILETAGS: :ai:bullshit:
+
+I was given the opportunity to try out "Claude" at work. This is an opportunity to learn whether these tools are useful
+but as with all tools they have a learning curve. I have actual work to get on with too so rather than getting
+sidetracked and obsessed with getting the tool up and running and using it I'm setting aside two hours per week to work
+on learning how to use it.
+
+* Setup
+
+Setup first suggests installing the tool under your account with...
+
+#+begin_example shell
+curl -fsSL https://claude.ai/install.sh | bash
+#+end_example
+
+I don't want this having any access to my account so opted to setup a containerised OS with shell access so I could
+install and run it there.
+
+#+begin_example shell
+pacman -Syu docker
+systemctl enable --now docker.service
+docker info
+#+end_example
+
+** Testing
+
+Testing with the archlinux image.
+
+#+begin_example shell
+docker run -it --rm archlinux bash -c "echo hello world"
+hello world
+#+end_example
+
+So it looks like it works.
+
+** Docker Compose
+
+I opted to go with ~docker-compose~ though as I'm likely to need to reuse the same environment over and over. The
+[[https://docs.docker.com/compose/gettingstarted/][Getting Started]] tutorial is a useful starting point. There are three key files...
+
+- ~compose.yaml~ - master configuration file.
+- ~.dockerignore~ - keeps unnecessary files out of the build context.
+- ~.env~ - holds configuration variables.
+- ~Dockerfile~ -
+
+*** ~compose.yaml~
+
+
+*** ~Dockerfile~
