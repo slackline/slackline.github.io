@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       723b9b81-5718-4981-a1c9-bde52377458c
-:mtime:    20261202130239 20260907194406 20231102200553
+:mtime:    20261214103013 20261202130239 20260907194406 20231102200553
 :ctime:    20231102200553
 :END:
 #+TITLE: Jobs
@@ -8,10 +8,10 @@
 
 * Specifics
 
-| Name | Jobs Page                             | Notes                                                   |
-|------+---------------------------------------+---------------------------------------------------------|
-| BAS  | https://www.bas.ac.uk/jobs/vacancies/ | RSEs definitely employed (know two based in Sheffield!) |
-|      |                                       |                                                         |
+| Name  | Jobs Page                             | Notes                                                   |
+|-------+---------------------------------------+---------------------------------------------------------|
+| BAS   | https://www.bas.ac.uk/jobs/vacancies/ | RSEs definitely employed (know two based in Sheffield!) |
+| ECMWF | https://jobs.ecmwf.int/Home/Job       | RSE like jobs occasionally.                             |
 
 * Links
 
