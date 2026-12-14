@@ -1,0 +1,17 @@
+:PROPERTIES:
+:ID:       195e1293-5a85-4be1-acf8-bc4cbdb68698
+:mtime:    20261214123433
+:ctime:    20261214123433
+:END:
+#+TITLE: Reproducible Research - Pseudo-random numbers
+#+DATE: [2026-12-14 Mon]
+#+FILETAGS: :research:integrity:fraud:largelanguagemodels:
+
+Problems arise if you're not careful setting the seed for your pseudo-random number generation and/or off-load work to
+large language models who might use random numbers to generate data and include it in your research paper.
+
+- [[https://blog.genesmindsmachines.com/p/if-your-random-seed-is-42-i-will][If your random seed is 42 I will come to your office and set your computer on fire:fire:]]
+- [[https://moreisdifferent.blog/p/detecting-random-number-generator][Detecting random number generator usage in scientific datasets]]
+- [[https://blacklight.science/posts/papers-report-rng-data][Hundreds of papers report randomly generated numbers as data · Blacklight]] (includes a list of papers and what was
+  wrong, some of which have recipes which show the seed to be `42`)
+- [[https://pubpeer.com/publications/EFB5C468100FD85BE8CC935CC960F7][Towards a general-purpose foundation model for functional MRI analysis - PubPeer]]
