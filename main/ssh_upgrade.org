@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       1b935801-c194-4efa-9e13-a43e003d444e
-:mtime:    20261210095058
+:mtime:    20261215094042 20261213162705 20261210095058
 :ctime:    20261210095058
 :END:
 #+TITLE: SSH Upgrade
@@ -10,29 +10,36 @@
 
 ** Check what host keys are in use
 
-#+begin_example
+#+CAPTION: Checking SSH supported keys on a remote server
+#+begin_example bash
 ssh-keyscan -p <PORT> <IP_ADDRESS|HOST>
 #+end_example
 
 ** Check what keys are supported
 
-#+begin_example
+#+CAPTION: Checking current ~HostKeyAlgorithms~ and ~KexAlgorithms~
+#+begin_example bash
 ssh -Q HostKeyAlgorithms
 ssh -Q KexAlgorithms
 #+end_example
 
 ** Generate secure keys
 
-#+begin_example
+If the server is missing a key you want to use you can generate them.
+
+#+CAPTION: Generating keys for ~sshd~
+#+begin_example bash
 
 #+end_example
 
 ** Set ~HostKey~
 
-In ~/etc/sshd/sshd_config~ select which ~HostKey~ is to be used, comment out others to reduce attack service and prevent
-insecure keys from being used.
+In ~/etc/sshd/sshd_config~ restrict the ~HostKeyAlgorithms~ that re supported and select which ~HostKey~ is to be used,
+comment out others to reduce attack service and prevent insecure keys from being used.
 
-#+begin_example config
+#+CAPTION: Setting ~HostKeyAlgorithms~ and ~HostKey~
+#+begin_example conf
+HostKeyAlgorithms ssh-mldsa44-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
 #HostKey /etc/ssh/ssh_host_rsa_key
 HostKey /etc/ssh/ssh_host_ecdsa_key
 #HostKey /etc/ssh/ssh_host_ed25519_key
@@ -41,14 +48,93 @@ HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
 
 ** Set ~KexAlgorithms~
 
+Explicitly setting the Key Exchange Algorithm (~KexAlgorithms~)...
+
 #+begin_example
 KexAlgorithms mlkem768x25519-sha256
 #+end_example
 
+This means that the server /only/ uses this key, By default it will try using any supported as the following diff shows...
+
+#+CAPTION: Difference in ~ssh -vv~ ~BEFORE~ and ~AFTER~ restricting ~KexAlgorithms~.
+#+begin_example diff
+❱ diff BEFORE AFTER
+39c39
+< debug2: KEX algorithms: mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,ext-info-s,kex-strict-s-v00@openssh.com
+---
+> debug2: KEX algorithms: mlkem768x25519-sha256,ext-info-s,kex-strict-s-v00@openssh.com
+#+end_example
+
+
+** Other useful changes
+
+*** Change the ~Port~
+
+By default SSH is configured to use ~Port 22~, set this to something else and configure your clients to use this value
+via ~~/.ssh/config~ (see notes below).
+
+#+CAPTION: Configuring ~Port~ in ~/etc/sshd/sshd_config~
+#+begin_example conf
+Port 666
+#+end_example
+
+*Caveat* If you do change the port on systems on your home network make sure to setup a port-forwarding rule in your
+routers firewall configuration so that you can connect to it.
+
+*** Block ~root~ SSH login
+
+Forcing users to have an account to login via SSH is a small and simple step that helps increase security.
+
+#+CAPTION: Disabling ~root~ SSH login
+#+begin_example conf
+PermitRootLogin no
+#+end_example
+
+*** Disable ~X11Forwarding~
+
+If your servers runs X and you don't need to have a graphical connection it makes sense to disable ~X11Forwarding~.
+
+#+CAPTION: Disable ~X11Forwarding~
+#+begin_example conf
+X11Forwarding false
+#+end_example
+
+*** Disable Password Login
+
+If you've set your keys up and they are working you can make another small improvement in security by disabling password
+login to prevent random brute-force attacks. If you let other have SSH logins to your system you will have to ask them
+for their key public ~id_ecdas.pub~ or ~id_mldsa44_ed25519.pub~ keys, add them into their ~~/.ssh/authorized_keys~ for
+them so they can login.
+
+#+CAPTION: Disable ~PasswordAuthentication~
+#+begin_example conf
+PasswordAuthentication no
+#+end_example
+
 ** Validate Configuration
 
-#+begin_example
+You can validate your ~/etc/ssh/sshd_config~ using the ~-t~ flag (note you need to use the full, explicit path to
+~/usr/sbin/sshd~ for this to work).
+
+#+CAPTION: Validating ~/etc/ssh/sshd_config~
+#+begin_example bash
 /usr/sbin/sshd -t
+#+end_example
+
+** Restart ~sshd~ service
+
+Having made these changes and validated your configuration you now need to restart the ~sshd~ daemon.
+
+#+CAPTION: Restarting ~sshd.service~ under ~systemd~
+#+begin_example
+systemctl restart sshd.service
+systemctl status sshd.service
+#+end_example
+
+#+CAPTION: Restarting ~sshd~ under OpenRC
+#+begin_example
+rc-service sshd restart
+rc-service sshd status
 #+end_example
 
 * OpenSSH client
@@ -60,21 +146,59 @@ ssh-keygen -t mldsa44-ed25519 -a 100
 ssh-keygen -t ecdsa -b 384 -a 100
 #+end_example
 
+You will be prompted for locations to save the files to, ~~/.ssh/id_mldsa44_ed25519[.pub]~ and ~~/.ssh/id_ecdsa[.pub]~
+respectively. You will need to copy the ~.pub~ keys to the remote hosts ~~/.ssh/~ directory and add them to the
+~~/.ssh/authorized_keys~ file.
+
+#+CAPTION: The ~~/.ssh/authorized_keys~
+
+
 ** SSH Config
 
-In ~~/.ssh_config~ for each host you have updated the OpenSSH server you need to set the ~HostKey~ and ~KeyExchange~
-values to match those you selected.
+Set the ~KeyExchange~ to values to match those you selected.
 
-#+begin_example
+#+CAPTION: Setting the client ~KeyExchange~ in ~~/.ssh/config~
+#+begin_example conf
 Host *
    ...
    KeyExchange mlkem768x25519-sha256
 #+end_example
 
+In ~~/.ssh_config~ you can configure options for each host you connect to, this can be useful if as suggested above you
+use different ports on your server or you use different keys on different hosts.
+
+
+
+* Tips and Tricks
+
+** Debugging Server
+
+If you find something isn't working check the logs, by default ~sshd~ should save logs to ~/var/log/auth~ but this
+depends on your systems configuration. I found mine didn't. Instead I stopped the ~sshd.service~ via ~systemd~ and
+manually started ~sshd~  with the ~-d~ debug flag so output was shown to the terminal.
+
+#+CAPTION: Restarting ~sshd~ manually with debugging.
+#+begin_example bash
+systemctl stop sshd.service
+/usr/sbin/sshd -d
+#+end_example
+
+
+** Debugging Clients
+
+You can explicitly force keys to use when invoking ~ssh~ and the ~-v~ or ~-vv~ flags increase the verbosity. Log files
+can fly past so you may want to echo/redirect the output to a file.
+
+#+begin_example bash
+ssh -p <PORT> -i ~/.ssh/id_ecdsa <USER>@<HOST_OR_IP_ADDRESS> 2> ssh.log
+#+end_example
+
+You can now review and search through ~ssh.log~ in [[id:754f25a5-3429-4504-8a17-4efea1568eba][Emacs]] (or another editor but why would you?) for key terms like
+~ECDSA~.
 
 * My Systems
 
-I keep notes on my [[id:11f8a078-b875-464e-9c72-c5eb2f4246f2][upgrading my systems]].
+I keep notes on [[id:11f8a078-b875-464e-9c72-c5eb2f4246f2][upgrading my systems]].
 
 * Links
 
