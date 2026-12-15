@@ -1,11 +1,18 @@
 :PROPERTIES:
 :ID:       272142ad-6dbc-4260-82fe-32bef3630a92
-:mtime:    20261118083836 20261103215932 20261030103421 20261027095208 20261012080406 20261009082652 20260917103759 20260916153200 20260916115212
+:mtime:    20261215222631 20261118083836 20261103215932 20261030103421 20261027095208 20261012080406 20261009082652 20260917103759 20260916153200 20260916115212
 :ctime:    20260916115212
 :END:
 #+TITLE: AI Academia
 #+FILETAGS: :ai:academia:
 
+* Usage
+
+** Funding
+
++ [[https://www.science.org/content/article/after-ai-backlash-u-k-funder-returned-human-reviewers-and-got-very-different-results?referrer=https%3A%2F%2Ffosstodon.org%2F][After AI backlash, a U.K. funder returned to human reviewers—and got very different results | Science | AAAS]]
+  (archived)
+  + [[https://www.science.org/content/article/u-k-funder-uses-ai-triage-reject-grant-proposals-leaving-researchers-dismayed][U.K. funder uses ‘AI triage’ to reject grant proposals—leaving researchers dismayed | Science | AAAS]] (archived)
 * Research
 
 + [[https://arxiv.org/abs/2604.04721][[2604.04721] AI Assistance Reduces Persistence and Hurts Independent Performance]] ([[https://news.berkeley.edu/2026/10/09/using-ai-for-just-10-minutes-erodes-your-ability-to-persist-at-hard-things/][Berkeley News]])
