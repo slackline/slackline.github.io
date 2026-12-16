@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       b2629ae8-fba1-4701-bf05-2d0d6bd78a01
-:mtime:    20261015224258 20260927180249
+:mtime:    20261216113034 20261015224258 20260927180249
 :ctime:    20260927180249
 :END:
 #+TITLE: Git Extensions
@@ -39,3 +39,4 @@ idea and it wrestles control out of the hands of a few. Would be interesting to 
 + [[https://github.com/scmbreeze/scm_breeze][GitHub - scmbreeze/scm_breeze: Adds numbered shortcuts to the output git status, and much more]]
 + [[https://github.com/b4ryon/git-remote-cloak][git-remote-cloak: Encrypted git remote helper: end-to-end encrypted mirror of a git repository on any ordinary git
   host]]
++ [[https://usegitai.com/docs/get-started][Get Started with Git AI | Git AI]]

@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       db5f2a26-8cf4-47a7-871f-47f8c8937a2e
-:mtime:    20261215174230 20261125142931 20261123105210 20261115030604 20261105211723 20261027094208 20261014200721 20260923231308 20260919120656
+:mtime:    20261216103746 20261125142931 20261123105210 20261115030604 20261105211723 20261027094208 20261014200721 20260923231308 20260919120656
 :ctime:    20260919120656
 :END:
 #+TITLE: AI FOSS
@@ -12,9 +12,13 @@ large language models.
 * Links
 
 + [[https://noai.starlightnet.work/list.html][The No-AI list]]
-+ [[https://0rwx.com/][0RWX Framework]]
 + [[https://www.slopmanifesto.com/][No AI Slop: A Manifesto]]
 
+** Disclosure
+
++ [[https://0rwx.com/][0RWX Framework]]
++ [[https://ai-declaration.org/][AI Declaration Format: disclose your project's AI usage]]
+ai
 ** Project Policies
 
 + [[https://wiki.gentoo.org/wiki/Project:Council/AI_policy][Project:Council/AI policy - Gentoo wiki]]
