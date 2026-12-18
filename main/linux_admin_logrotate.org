@@ -1,0 +1,111 @@
+:PROPERTIES:
+:ID:       533383d2-759c-407e-88e9-8f9979e224dd
+:mtime:    20261218103812
+:ctime:    20261218103812
+:END:
+#+TITLE: Linux Logrotate
+#+DATE: [2026-12-18 Fri]
+#+FILETAGS: :linux:adming:config:
+
+[[https://github.com/logrotate/logrotate][logrotate]] does what it says on the tin and rotates your log files, backing up and compressing and logs so that your
+disks don't fill up.
+
+* Config
+
+Config lives in ~/etc/logrotate.conf~. Packages will also drop configurations in ~/etc/logrotate.d~ which will be
+included. Remember to restart the service after making changes.
+
+#+begin_example conf
+# Default logrotate(8) configuration file for Gentoo Linux.
+# See "man logrotate" for details.
+# rotate log files weekly.
+weekly
+#daily
+# keep 4 weeks worth of backlogs.
+rotate 4
+# create new (empty) log files after rotating old ones.
+create
+# use date as a suffix of the rotated file.
+dateext
+# compress rotated log files.
+compress
+notifempty
+nomail
+noolddir
+# packages can drop log rotation information into this directory.
+include /etc/logrotate.d
+# no packages own wtmp and btmp -- we'll rotate them here.
+/var/log/wtmp {
+    monthly
+    create 0664 root utmp
+    minsize 1M
+    rotate 1
+}
+/var/log/btmp {
+    missingok
+    monthly
+    create 0600 root utmp
+    rotate 1
+}
+# system-specific logs may also be configured here.
+#+end_example
+
+** [[id:44b32b4e-1bef-49eb-b53c-86d9129cb29a][Gentoo]]
+
+I use [[id:491978ed-7688-4360-9827-695b6d2eb2d1][OpenRC]] on Gentoo so have the following to rotate logs.
+
+#+CAPTION: OpenRC log rotation.
+#+begin_example conf
+/var/log/rc.log {
+    missingok
+    monthly
+    create 0600 root utmp
+    rotate 1
+}
+#+end_example
+
+*** Restart
+
+Configured solely via [[id:f206a2ed-b9c0-4d7c-a0c0-a2f47bbe8641][Cron]] and not managed by [[id:491978ed-7688-4360-9827-695b6d2eb2d1][OpenRC]].
+
+** [[id:a53fa3c5-f091-4715-a1a4-a94071407abf][Arch Linux]]
+
+*** Restart
+
+Using [[id:9bc6a091-ed02-4423-b14a-d56f677c5cd0][Systemd]]...
+
+#+begin_example shell
+systemctl restart logrotate.service
+#+end_example
+
+Timing is via [[4b7d7910-deb5-437f-aab8-00945424e8f1][systemd timer]] and the ~logrotate.timer~.
+
+** Packages
+
+*** [[id:3774439d-af75-453e-b3e9-9d578b6bec46][Nginx]]
+
+#+CAPTION: Nginx ~logrotate~ configuration
+#+begin_example
+/var/log/nginx/*log {
+    rotate 7
+    size 256M
+    dateformat -%Y-%m-%d
+    missingok
+    notifempty
+    create 640 http root
+    sharedscripts
+    compress
+    postrotate
+        if systemctl -q is-active nginx; then systemctl -q kill --signal=USR1 --kill-whom=main nginx; fi
+    endscript
+}
+#+end_example
+* Cron job
+
+Logrotate works by virtue of running on a schedule and on [[id:0e6300c6-7025-4f45-820d-4d9da82b41a6][Linux]] that means [[id:f206a2ed-b9c0-4d7c-a0c0-a2f47bbe8641][Cron]] is used
+
+
+* Links
+
++ [[https://wiki.gentoo.org/wiki/Logrotate][Logrotate - Gentoo wiki]]
++ [[https://wiki.archlinux.org/title/Logrotate][Logrotate - ArchWiki]]

@@ -1,0 +1,12 @@
+:PROPERTIES:
+:ID:       4b7d7910-deb5-437f-aab8-00945424e8f1
+:mtime:    20261218103922
+:ctime:    20261218103922
+:END:
+#+TITLE: Systemd timer
+#+DATE: [2026-12-18 Fri]
+#+FILETAGS: :linux:admin:systemd:
+
+* Links
+
++ [[https://wiki.archlinux.org/title/Systemd/Timers][systemd/Timers - ArchWiki]]
