@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       e1ef1f56-6f9b-4512-ba34-79bd6448839c
-:mtime:    20261218104038 20250902074946 20250526201918 20250126152856 20250126141447 20250126112037
+:mtime:    20261218121051 20261218104038 20250902074946 20250526201918 20250126152856 20250126141447 20250126112037
 :ctime:    20250126112037
 :END:
 #+TITLE: Linux Administration
@@ -22,7 +22,7 @@ When creating users you should choose which ~group~ they will belong to common o
 + ~wheel~ to allow administration access to ~root~
 
 #+begin_src
-useradd -g <groups> <username>
+useradd -G <groups> [-s bash|zsh] -m <username>
 #+end_src
 
 * Modifying Users
