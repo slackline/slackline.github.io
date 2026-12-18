@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       970f08b7-210c-41ad-a25e-b9ed0000c34f
-:mtime:    20250830161458 20250103151110 20241010102833
+:mtime:    20261218120952 20250830161458 20250103151110 20241010102833
 :ctime:    20241010102833
 :END:
 #+TITLE: Git Ignore
@@ -30,10 +30,14 @@ Patterns that exclude editor specific changes should go in the global file as th
 
 OSX adds a ~.DS_Store~ file to every directory and this should therefore be included in your global ~/.gitignore~.
 
-* Generaters
+* Generators
 
-There are some online generators that use templates for different languages such as [[https://gitignore.io][gitignore.io]] and [[https://codeberg.org/dazfuller/snub][~snub~]] is a command
-line interface tool that uses these templates.
+There are some online generators that use templates for different languages and command line interface tools that assist
+with creating templates (simpler and not as damaging as asking crappy large language models to do it for you).
+
++ [[https://dotgitignore.com/][dotgitignore.com]]
++ [[https://gitignore.io][gitignore.io]]
++  [[https://codeberg.org/dazfuller/snub][~snub~]]
 
 ** autogitignore
 
