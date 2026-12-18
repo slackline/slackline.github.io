@@ -1,11 +1,12 @@
 :PROPERTIES:
 :ID:       1b935801-c194-4efa-9e13-a43e003d444e
-:mtime:    20261215094042 20261213162705 20261210095058
+:mtime:    20261218104042 20261217085946 20261216084058 20261215094042 20261213162705 20261210095058
 :ctime:    20261210095058
 :END:
 #+TITLE: SSH Upgrade
 #+FILETAGS: :privacy:ssh:security:linux:
 
+I saw recently
 * OpenSSH server
 
 ** Check what host keys are in use
@@ -25,16 +26,17 @@ ssh -Q KexAlgorithms
 
 ** Generate secure keys
 
-If the server is missing a key you want to use you can generate them.
+If the server is missing a key you want to use you can generate them. As ~root~ the following will generate all default
+key types for the server (~rsa~, ~ecdsa~, ~mldsa44-ed25519~ and ~ed25519~).
 
 #+CAPTION: Generating keys for ~sshd~
 #+begin_example bash
-
+ssh-keygen -A
 #+end_example
 
 ** Set ~HostKey~
 
-In ~/etc/sshd/sshd_config~ restrict the ~HostKeyAlgorithms~ that re supported and select which ~HostKey~ is to be used,
+In ~/etc/sshd/sshd_config~ restrict the ~HostKeyAlgorithms~ that are supported and select which ~HostKey~ is to be used,
 comment out others to reduce attack service and prevent insecure keys from being used.
 
 #+CAPTION: Setting ~HostKeyAlgorithms~ and ~HostKey~
@@ -48,7 +50,7 @@ HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
 
 ** Set ~KexAlgorithms~
 
-Explicitly setting the Key Exchange Algorithm (~KexAlgorithms~)...
+Explicitly set the Key Exchange Algorithm (~KexAlgorithms~)...
 
 #+begin_example
 KexAlgorithms mlkem768x25519-sha256
@@ -111,6 +113,18 @@ them so they can login.
 PasswordAuthentication no
 #+end_example
 
+*** All additions
+
+#+CAPTION: Additional suggestions for improving security in ~/etc/ssh/sshd_config~
+#+begin_example conf
+Port 666
+X11Forwarding false
+PermitRootLogin no
+PasswordAuthentication no
+#+end_example
+
+
+
 ** Validate Configuration
 
 You can validate your ~/etc/ssh/sshd_config~ using the ~-t~ flag (note you need to use the full, explicit path to
@@ -150,23 +164,119 @@ You will be prompted for locations to save the files to, ~~/.ssh/id_mldsa44_ed25
 respectively. You will need to copy the ~.pub~ keys to the remote hosts ~~/.ssh/~ directory and add them to the
 ~~/.ssh/authorized_keys~ file.
 
-#+CAPTION: The ~~/.ssh/authorized_keys~
-
+#+CAPTION: Adding new public keys to ~~/.ssh/authorized_keys~
+#+begin_example
+scp ~/.ssh/id_ecdsa.pub user@192.168.1.234:~/.ssh/.
+ssh user@192.168.1.234
+cat ~/.ssh/id_ecdsa.pub >> ~/.ssh/authorized_keys
+exit
+#+end_example
 
 ** SSH Config
 
-Set the ~KeyExchange~ to values to match those you selected.
+Set the ~KexAlgorithm~ to values to match those you selected (these should work on other services such as GitHub).
 
 #+CAPTION: Setting the client ~KeyExchange~ in ~~/.ssh/config~
 #+begin_example conf
 Host *
-   ...
-   KeyExchange mlkem768x25519-sha256
+     KexAlgorithm mlkem768x25519-sha256
 #+end_example
 
-In ~~/.ssh_config~ you can configure options for each host you connect to, this can be useful if as suggested above you
-use different ports on your server or you use different keys on different hosts.
+In ~~/.ssh/config~ you can configure options for each host you connect to. This can be useful if as suggested above you
+use different ports on your server or you use different keys on different hosts. The example below configures an alias
+~my_laptop~ to point to a local IP address on your home network (~192.168.1.234~), sets the port to connect on to ~666~
+(choose whatever you configured in ~/etc/ssh/sshd_config~), the username to connect with, the new ~id_ecdsa~ (private)
+key. It also enables SSH agent forwarding so the credentials used in the client you connect with can be reused if
+you wish to connect to another server over SSH from ~my_laptop~. Finally ~RemoteForward~ is configured to forward the
+~gpg-agent~ so that you don't need to unlock your [[id:ce08bd82-0146-49cb-8a64-048ffe7210f2][GnuPG]] key on ~my_laptop~. For servers that you have configured to use
+a specific Key Exchange Algorithm you can also configure that (don't do this globally as some servers, e.g. ~github.com~
+may not support it).
 
+#+CAPTION: Configuring a host in ~~/.ssh/config~
+#+begin_example
+Host my_laptop
+     HostName 192.168.1.234
+     Port 666
+     User me
+     IdentityFile ~/.ssh/id_ecdsa
+     ForwardAgent yes
+     RemoteForward /run/user/1000/gnupg/S.gpg-agent /run/user/1000/gnupg/S.gpg-agent.extra
+#+end_example
+
+** Git Forges
+
+If you use [[id:3c905838-8de4-4bb6-9171-98c1332456be][Git]] [[id:28ffcc43-9dff-4de8-a211-277c5346a642][Forges]] such as [[https://codeberg.org][Codeberg]], [[https://gitlab.com][GitLab]] or [[https://github.com][GitHub]] you should add your new public key(s) to your account under
+/Settings > SSH and GPG > Add New SSH/. You have to give your public key a unique name and a good approach is to include
+the type of key you have created in the name as it helps when testing the connection (see below where I called the key
+~My Key (ECDSA)~).
+
+Update your ~~/.ssh/config~ for each Forge to use the new key.
+
+#+CAPTION:
+#+begin_example
+Host codeberg.org
+     HostName 217.197.84.140
+     User git
+     port 22
+     PreferredAuthentications publickey
+     IdentityFile ~/.ssh/id_ecdsa
+Host github
+     HostName github.com
+     User git
+     port 22
+     PreferredAuthentications publickey
+     IdentityFile ~/.ssh/id_ecdsa
+#+end_example
+
+* Git
+
+Git will often be configured to use SSH keys when pushing/pulling to remote [[id:28ffcc43-9dff-4de8-a211-277c5346a642][Git Forges]] and these configuration options
+take precedence over those set above in ~~/.ssh/config~. I have two Git configuration profiles associated with my
+personal repositories and work ones.
+
+#+CAPTION: Conditional "includeIf" statetmens in ~~/.config/git/config~
+#+begin_example conf
+[includeIf "gitdir:/home/user/work/git/hub/work_user"]
+    path = /home/user/.config/git/config_work
+[includeIf "gitdir:/home/user/work/git/hub/personal_user"]
+    path = /home/user/.config/git/config_personal
+#+end_example
+
+The different user profiles then specify which SSH key to use and should point to the current keys
+
+#+CAPTION: Setting ~sshCommand~ in ~~./.config/git/config_work~
+#+begin_example
+[core]
+    sshCommand = ssh -i ~/.ssh/work_ecdsa -F /dev/null
+#+end_example
+
+
+#+CAPTION: Setting ~sshCommand~ in ~~./.config/git/config_personal~
+#+begin_example
+[core]
+    sshCommand = ssh -i ~/.ssh/id_ecdsa -F /dev/null
+#+end_example
+
+You can now [[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection][test your SSH connection]] with the new key, the two examples below are equivalent, the first uses the alias
+~codeberg~ which expands to second (~codeberg.org~ points to ~217.197.84.140~). Note that the
+
+#+CAPTION: Testing ECDSA keys on Codeberg
+#+begin_example
+ssh -T codeberg
+Hi there, <username>! You've successfully authenticated with the key named My Key (ECDSA), but Codeberg.org does not provide shell access.
+If this is unexpected, please log in with password and setup Codeberg.org under another user.
+
+ssh -T git@codeberg.org
+Hi there, <username>! You've successfully authenticated with the key named Kimura (ECDSA), but Codeberg.org does not provide shell access.
+If this is unexpected, please log in with password and setup Codeberg.org under another user.
+
+ssh -T -i ~/.ssh/id_ecdsa git@github.com
+Hi <username>! You've successfully authenticated, but GitHub does not provide shell access.
+
+
+ssh -T -i ~/.ssh/work_ecdsa git@github.com
+Hi <work_username>! You've successfully authenticated, but GitHub does not provide shell access.
+#+end_example
 
 
 * Tips and Tricks
@@ -200,7 +310,23 @@ You can now review and search through ~ssh.log~ in [[id:754f25a5-3429-4504-8a17-
 
 I keep notes on [[id:11f8a078-b875-464e-9c72-c5eb2f4246f2][upgrading my systems]].
 
+* Conclusion
+
+Whether a given cryptography system is broken has different meanings depending on your use and understanding. For
+cryptographers it has a very specific meaning of whether the system can theoretically be broken. In practice though even
+if something can be broken the computing resources required to do so often remain unfeasible and so for all practical
+purposes the current widely used systems are fairly secure. That doesn't mean you can be complacent as regularly the
+recommended systems are the /minimum/ and there is little to no harm in moving to stronger algorithms earlier.
+
+A good overview of the current state of cryptography is available at [[https://cipher.fail/][cipher.fail]].
+
 * Links
 
++ [[https://en.wikibooks.org/wiki/OpenSSH][OpenSSH - Wikibooks]]
 + [[https://wiki.gentoo.org/wiki/SSH][SSH - Gentoo wiki]]
++ [[https://wiki.archlinux.org/title/OpenSSH][OpenSSH - ArchWiki]]
 + [[https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys][How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519 — Seth Larson]].
++ [[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection][Testing your SSH connection - GitHub Docs]]
++ [[https://blog.g3rt.nl/upgrade-your-ssh-keys.html][Upgrade your SSH keys! · blog.g3rt.nl]] good article but uses ~ed25519~, follow and use ~ecdsa~ or ~mldsa44-ed25519~
+  instead.
++ [[https://linuxize.com/post/ssh-hardening-best-practices/][SSH Hardening Guide: Best Practices for Linux Servers | Linuxize]]
