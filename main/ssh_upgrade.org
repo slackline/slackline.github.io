@@ -1,12 +1,37 @@
 :PROPERTIES:
 :ID:       1b935801-c194-4efa-9e13-a43e003d444e
-:mtime:    20261218104042 20261217085946 20261216084058 20261215094042 20261213162705 20261210095058
+:mtime:    20261218221538 20261218104042 20261217085946 20261216084058 20261215094042 20261213162705 20261210095058
 :ctime:    20261210095058
 :END:
 #+TITLE: SSH Upgrade
 #+FILETAGS: :privacy:ssh:security:linux:
 
-I saw recently
+There has been concern recently about cryptic disclosures that a number of trusted cryptographic algorithms are
+broken. The news reports are many and in my view it serves to help hype up the nascent "ai" industry so they can say how
+wonderful their snake oil is. But security /is/ important and more objective and informed views from trusted sources
+abound.
+
++ The [[https://cirg.org/][Cryptography Incident Review Group]] released a [[https://cirg.org/statements/1/][statement on lattice cryptography]] findings.
++ [[https://cybersecuritynews.com/openssh-ecdsa-p-384-default-key/][OpenSSH replaced ED25519 with ECDSA P-384 as the default key]]
+
+
+With this in mind I set about updating keys on my systems.
+
+* Scope
+
+I have multiple GNU/[[id:0e6300c6-7025-4f45-820d-4d9da82b41a6][Linux]] computers (desktop, laptop, work laptop, Raspberry Pis, VPS) that run [[https://www.openssh.org/][OpenSSH]] and I connect to
+remotely. I also use my SSH keys for communicating with [[id:28ffcc43-9dff-4de8-a211-277c5346a642][Git Forges]] such as Codeberg, GitLab and GitHub. This article
+goes through updating SSH keys for...
+
++ OpenSSH Server
++ OpenSSH Client
++ Git and forge
+
+It includes some possibly useful changes that can be made to your ~sshd~ configuration to improve security and some tips
+on getting useful debugging information when things go wrong.
+
+I'm not an expert, if something isn't clear or you are unsure read the documentation.
+
 * OpenSSH server
 
 ** Check what host keys are in use
@@ -315,8 +340,9 @@ I keep notes on [[id:11f8a078-b875-464e-9c72-c5eb2f4246f2][upgrading my systems]
 Whether a given cryptography system is broken has different meanings depending on your use and understanding. For
 cryptographers it has a very specific meaning of whether the system can theoretically be broken. In practice though even
 if something can be broken the computing resources required to do so often remain unfeasible and so for all practical
-purposes the current widely used systems are fairly secure. That doesn't mean you can be complacent as regularly the
-recommended systems are the /minimum/ and there is little to no harm in moving to stronger algorithms earlier.
+purposes the current widely used systems are fairly secure...for the time being. That doesn't mean you can be complacent
+as regularly the recommended systems are the /minimum/ and there is little to no harm in moving to stronger algorithms
+earlier. Hopefully the above helps you migrate your keys.
 
 A good overview of the current state of cryptography is available at [[https://cipher.fail/][cipher.fail]].
 
