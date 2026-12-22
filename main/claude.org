@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       bbd745a4-0b65-46ea-ac0f-48a7338ac589
-:mtime:    20261214112928 20261211121855
+:mtime:    20261218114045 20261214112928 20261211121855
 :ctime:    20261211121855
 :END:
 #+TITLE: Claude
@@ -11,6 +11,21 @@ I was given the opportunity to try out "Claude" at work. This is an opportunity 
 but as with all tools they have a learning curve. I have actual work to get on with too so rather than getting
 sidetracked and obsessed with getting the tool up and running and using it I'm setting aside two hours per week to work
 on learning how to use it.
+
+* Sandboxing
+
+I wanted to isolate the agent so that it didn't fuck up anything in my account. I've taken a two tier approach
+
+1. Creating a dedicated account under GNU/Linux to run...
+2. ...a docker container based on Arch Linux in which the agent is installed and does its work.
+
+** Account setup
+
+We create an account called ~bot~ adding it to the ~docker~ group. This will by default use the [[id:9c6257dc-cbef-4291-8369-b3dc6c173cf2][Bash]] shell.
+
+#+begin_example
+useradd -G docker -s bash -m bot
+#+end_example
 
 * Setup
 
