@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       481dbeae-d953-48e4-8842-2b2ac0dc0198
-:mtime:    20251218150221
+:mtime:    20261222143615 20251218150221
 :ctime:    20251218150221
 :END:
 #+TITLE: Python Linting
@@ -26,7 +26,7 @@ You can also use the "AI" [[https://sourcery.ai/][Sourcery]] to "/Automatically 
 + Black
 + Flake8
 + [[id:a0215a32-68db-4534-ac62-b7105bd1c375][NumpyDoc Validation]]
-+ Pylint
++ [[id:abece34f-ef8c-404a-bd65-a2ea75c3ded1][Pylint]]
 + [[id:8d773d4d-79be-4555-871a-9de738f598a8][Ruff]]
 
 * Links

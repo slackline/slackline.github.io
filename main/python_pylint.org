@@ -1,0 +1,25 @@
+:PROPERTIES:
+:ID:       abece34f-ef8c-404a-bd65-a2ea75c3ded1
+:mtime:    20261222143606
+:ctime:    20261222143606
+:END:
+#+TITLE: Python Pylint
+#+DATE: [2026-12-22 Tue]
+#+FILETAGS: :python:linting:pylint:
+
+[[https://pylint.org/][Pylint]] is a static code analysis tool.
+
+* Tips and Tricks
+
+** Find all unique failures
+
+#+CAPTION: Find unique Pylint failures
+#+begin_example bash
+pylint src/ | awk -F'[()]' '/\([a-z0-9-]+\)$/ {print $(NF-1)}' | sort | uniq -c | sort -rn
+#+end_example
+
+
+* Links
+
++ [[https://pylint.org/][Pylint - code analysis for Python | www.pylint.org]]
++ [[https://pylint.readthedocs.io/en/stable/][Pylint 4.2.1 documentation]]
