@@ -27,6 +27,17 @@ useradd -G <groups> [-s bash|zsh] -m <username>
 
 * Modifying Users
 
+** Adding to groups
+
+#+CAPTION: Adding a user to a group (run as ~root~)
+#+begin_example shell
+usermod -a -G <GROUP_NAME> <USER_NAME>
+#+end_example
+
+Users will typically have to log out and back in again.
+
+** Change ~uid~/~gid~
+
 You can change the ~uid~ and/or the ~gid~ following the instructions [[https://www.thegeekdiary.com/how-to-correctly-change-the-uid-and-gid-of-a-user-group-in-linux/][here]].
 
 #+begin_src
@@ -55,6 +66,7 @@ find / -gid 1111 -perm /6000 -ls
 find / -uid <old_uid> -exec chown -v -h 9999 '{}' \;
 find / -gid <old_gid> -exec chgrp -v 11111 '{}' \;
 #+end_src
+
 
 * ~etckeeper~
 
