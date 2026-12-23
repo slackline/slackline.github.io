@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       470e9f37-f4f8-4e7f-adf2-3dbac9b8bf06
-:mtime:    20261101195146 20260105083612 20260103181717 20251231152833 20251109092228 20251027164931 20251014074615 20250914194603 20250805212553 20250621075602 20250527214044 20250526075929 20250312091850 20250209203305 20250202173405 20250201184321 20250118204303
+:mtime:    20261223122218 20261101195146 20260105083612 20260103181717 20251231152833 20251109092228 20251027164931 20251014074615 20250914194603 20250805212553 20250621075602 20250527214044 20250526075929 20250312091850 20250209203305 20250202173405 20250201184321 20250118204303
 :ctime:    20250118204303
 :END:
 #+STARTUP: align
@@ -767,6 +767,8 @@ running_table |> ggplot(aes(year_week)) +
 * Pilates
 :PROPERTIES:
 :ID:       de39fb08-fd16-4da2-889e-e13e952c96ef
+:mtime:    20261223122218
+:ctime:    20261223122218
 :END:
 
 Decided I need to improve my core strength and Pilates seemed a good choice. [[https://symmetrypilates.co.uk/][Symmetry Pilates]] run by Sam Webster are
@@ -780,6 +782,13 @@ Alicia Ungaro]] and realised I didn't need to spend an hour each time. These fou
 a work out that I can do without feeling I've got to find a big chunk of time to focus on doing them. Often I've found
 that by the time I'm done I'm wondering why it is over so quickly and started doing two back to back. Recommend grabbing
 a copy with the DVD if you can find one.
+
+
++ [[id:ec654e94-5375-4401-9748-9b67c602eb86][Pilates 2026]]
++ [[id:7eb96657-46d8-4799-a6de-d10d54498e5e][Pilates 2025]]
++ [[id:ef10893c-44bd-496f-b09b-769c7487881b][Pilates 2024]]
++ [[id:2694cf94-524c-45f3-ac65-7004461c482a][Pilates 2023]]
++ [[id:020e4fe1-7751-453f-a589-3b7e09bd4e11][Pilates Payments]]
 
 #+INCLUDE: "log/pilates_2026.org"
 #+INCLUDE: "log/pilates_2025.org"
@@ -809,7 +818,7 @@ Cycling pace is shown in figure cycling-pace broadly accurate but sometimes I fo
    src_R[:session *training-R* :exports results :results value]{cycling_table$distance |> sum()}km whilst the mean
    distance is src_R[:session *training-R* :exports results :results value]{cycling_table$distance |> mean()}km (SD :
    src_R[:session *training-R* :exports results :results value]{cycling_table$distance |> sd()}). The longest cycle was
-   src_R[:session *training-R* :exports results :results value]{cycling_table$distance |>  max()}km. The average
+    src_R[:session *training-R* :exports results :results value]{cycling_table$distance |>  max()}km. The average
    cycling pace for each journey is shown in figure [[cycling-pace]].
 
 

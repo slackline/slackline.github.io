@@ -1,3 +1,11 @@
+:PROPERTIES:
+:ID:       020e4fe1-7751-453f-a589-3b7e09bd4e11
+:mtime:    20261223122153
+:ctime:    20261223122153
+:END:
+#+TITLE: Pilates Payments
+
+#+FILETAGS: :pilates:log:
 *** Payments
 
 | Date             | Amount | Sessions | Start            | End              |

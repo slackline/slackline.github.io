@@ -1,3 +1,10 @@
+:PROPERTIES:
+:ID:       2694cf94-524c-45f3-ac65-7004461c482a
+:mtime:    20261223122110
+:ctime:    20261223122110
+:END:
+#+TITLE: Pilates 2023
+#+FILETAGS: :pilates:log:
 ** 2023
 
 #+CAPTION: Pilates Log 2023 (Notes from attending [[https://symmetrypilates.co.uk/][Symmetry Pilates]] with Sam Webster.)
