@@ -1,10 +1,12 @@
 :PROPERTIES:
 :ID:       ec654e94-5375-4401-9748-9b67c602eb86
-:mtime:    20261223121913
+:mtime:    20261223145530 20261223121913
 :ctime:    20261223121913
 :END:
 #+TITLE: Pilates 2026
 #+FILETAGS: :pilates:log:
+
+Log file for [[id:de39fb08-fd16-4da2-889e-e13e952c96ef][Pilates]] in 2026.
 
 ** 2026
 :LOGBOOK:

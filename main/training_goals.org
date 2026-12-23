@@ -1,0 +1,52 @@
+:PROPERTIES:
+:ID:       ff639f97-3fd5-476d-b2d2-9e48c713b3f2
+:mtime:    20261223140635
+:ctime:    20261223140635
+:END:
+#+TITLE: Training Goals
+#+DATE: [2026-12-23 Wed]
+#+FILETAGS: :exercise:training:goals:
+
+* Long Term
+*** IN-PROGRESS Return to 5min/km pace
+- State "IN-PROGRESS" from "TODO"       [2022-04-10 Sun 20:21] \\
+  Made a brief return to this pace but knees started playing up, don't think it was the running, rather the kneeling
+  office chair that was the problem, have now switched to a conventional chair so lets see how I get on and if I can
+  return to running more frequently and get the pace down.
+*** TODO Rehab shoulder
+*** IN-PROGRESS Lose weight (75kg)
+- State "IN-PROGRESS" from "TODO"       [2022-04-10 Sun 20:20] \\
+  This will take time and possibly reducing my "pointless carbs" in-take (i.e. beer!)
+*** TODO Front Lever
+*** DONE <2021-04-15 Thu> Be able to run freely without worry of injury again
+CLOSED: [2023-04-16 Sun 19:26]
+- State "DONE"       from "IN-PROGRESS" [2023-04-16 Sun 19:26]
+Injured myself in January 2021 and have (as of writing) been unable to run for three months, would like
+to get back to running freely again (although unlikely to return to the ridiculous volume I was running
+when I injured myself).
+- State "IN-PROGRESS" from "TODO"       [2022-04-10 Sun 20:22] \\
+  Working on this, have to be careful how far I run, long distances definitely aggravate hip and now my knees but
+  hopefully the change in office chair at home will help with the knees.
+
+*** DONE 12km woods run in an hour (i.e. with uphill)
+    CLOSED: [2021-01-03 Sun 11:10]
+    + Now done several long runs with uphill of 12km or more, passing the 12km mark in under an hour.
+*** DONE Run the Round Sheffield Walk (short version)
+    CLOSED: [2020-11-09 Mon 09:01]
+*** DONE 6km woods run in 30 minutes
+    CLOSED: [2020-10-09 Fri 14:46]
+*** DONE Reduce waist (Waist/Hip Ratio of <= 0.85)
+    CLOSED: [2020-09-03 Thu 22:37]
+*** DONE 12km in an hour (flat)
+    CLOSED: [2020-09-03 Thu 22:37]
+* Short Term
+*** IN-PROGRESS Lose weight (80kg)
+- State "IN-PROGRESS" from "TODO"       [2022-04-10 Sun 20:19] \\
+  Currently clocking in at 81.3 after a > 10km run.
+*** TODO Regular basic calisthenics workout every other day that works core, shoulder and legs.
+*** DONE <2021-05-26 Wed> 5km in half an hour (i.e. 6min/km)
+CLOSED: [2021-12-10 Fri 21:41]
+*** DONE Rehab left leg and get back into gentle running
+CLOSED: [2021-12-10 Fri 21:40]
+*** DONE 10 good form press-ups with elbows in.
+    CLOSED: [2020-09-30 Wed 09:27]

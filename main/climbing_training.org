@@ -1,0 +1,265 @@
+:PROPERTIES:
+:ID:       63c286fc-5d2b-4c44-8069-1e2df0b57922
+:mtime:    20261223143120 20250201184340
+:ctime:    20250201184340
+:END:
+#+TITLE: Climbing Training
+#+FILETAGS: :climbing:training:log:
+
+  Climbing statistics are for outdoor climbs only and are based on those that have been logged in [[https://www.ukclimbing.com/logbook/showlog.php?id=45235][UKClimbing Logbook]].
+  Unfortunately its not yet been possible to automatically download this file so it has to be manually downloaded.
+
+  There are various graphs showing the number of climbs by month ([[climbs-by-month]]), year ([[climbs-by-year]]), by grade
+  ([[climbs-by-grade-sport]], [[climbs-by-grade-traditional]], [[climbs-by-grade-bouldering]]) and by crag ([[climbs-by-crag]]).
+
+* Log
+#+begin_src R :session *training-R* :eval yes :exports none :results output silent
+    climbing_table <- read_excel('data/xls/slacky_Logbook.xls')
+    names(climbing_table) <- c("climb", "grade", "style", "partner", "notes", "date", "crag")
+    climbing_table <- climbing_table |>
+        separate(grade, into=c("grade", "technical_orig", "stars"), sep=" ", remove=TRUE) |>
+        mutate(date = dmy(date),
+               month = month(date),
+               year = year(date),
+               first = as.numeric(substr(grade, 1, 1)),
+               type = ifelse(is.na(first), "Traditional", "Sport"),
+               type = ifelse(substr(grade, 1, 1) == "f", "Bouldering", type),
+               technical = technical_orig,
+               technical = ifelse(technical_orig == "" | is.na(technical_orig), grade, technical_orig),
+               technical_sport = ifelse(!is.na(first), technical, NA),
+               technical = ifelse(is.na(first) & is.na(as.numeric(substr(technical_orig, 1, 1))), NA, technical)) |>
+        select(climb, grade, technical, technical_sport, stars, type, style, partner, notes, date, crag, month, year)
+    # climbing_table |> select(climb, grade, technical, technical_sport)
+#+end_src
+** 2023
+:PROPERTIES:
+:mtime:    20261223143120
+:ctime:    20261223143120
+:END:
+#+CAPTION: Logging training and climbing
+| Date             | Routes/Sets        | Notes                                                         |
+|------------------+--------------------+---------------------------------------------------------------|
+| <2023-04-13 Thu> | 5b, 5b, 5b, 5b, 6a | Two weeks of noticeably impacts stamina/endurance!            |
+|                  | 5c, 6a+, 6a+       | Was knackering, and arms stupidly pumped. 6a+'s were actually |
+|                  | 5b, 6a+, 6a+       | 6b's that I didn't finish properly.                           |
+|                  | 6a, 6a, 4c         |                                                               |
+|------------------+--------------------+---------------------------------------------------------------|
+| <2023-04-06 Thu> |                    | No climbing Northumberland.                                   |
+|------------------+--------------------+---------------------------------------------------------------|
+| <2023-03-30 Thu> |                    | Heeley Boulder with Ben and Dan.                              |
+|------------------+--------------------+---------------------------------------------------------------|
+| <2023-03-23 Thu> | 5b+,5b+, 5b+       | Not too bad, felt pumped towards the end of most climbs and   |
+|                  | 5b, 6b, 5a         | definitely knackered towards the end but never too pumped.    |
+|                  | 6a, 6b, 5c+        | Climbed slowly and under control and remembered to breath!    |
+|                  | 5a+, 6a+, 6a+      |                                                               |
+|                  | 6a+, 6a+, 6a+      |                                                               |
+|------------------+--------------------+---------------------------------------------------------------|
+| <2023-03-16 Thu> | 5b+,5b+,5b+        | Knackering, never felt massively pumped on anything really.   |
+|                  | 5b, 6a, 5b         | Need to climb slower to simulate trad climbing, but temper    |
+|                  | 6a, 6b, 5c+        | against the benefit of pushing through and continuing whilst  |
+|                  | 5b+, 6a, 6a        | pumped.                                                       |
+|                  | 6a, 6a, 5b         | Met Henry (Stanage, Tower Chimney) again, nice friendly guy.  |
+|------------------+--------------------+---------------------------------------------------------------|
+* Summary
+#+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_date.png
+    climbing_table |> ggplot(aes(date, )) +
+        geom_bar() +
+        ggtitle("Climbs") +
+        scale_x_date(name="Date") +
+        scale_y_continuous(name="Count") +
+        dark_theme_bw() +
+        guides(fill=FALSE) +
+        theme(axis.text.x = element_text(angle = 270, hjust = 1))
+  #+end_src
+
+  #+NAME: climbs-by-date
+  #+CAPTION: Climbs by Date.
+  #+RESULTS:
+  [[file:png/climbing_by_date.png]]
+
+
+  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_month.png
+    climbing_table |> ggplot(aes(month, )) +
+        geom_bar(aes(fill=month)) +
+        ggtitle("By Month...") +
+                                        # scale_x_date(name="Month") +
+        scale_y_continuous(name="Count") +
+        dark_theme_bw() +
+        guides(fill=FALSE) +
+        theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #+end_src
+
+  #+NAME: climbs-by-month
+  #+CAPTION: Climbs by Month.
+  #+RESULTS:
+  [[file:png/climbing_by_month.png]]
+
+
+  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_year.png
+    climbing_table |> ggplot(aes(year, )) +
+        geom_bar(aes(fill=year)) +
+        ggtitle("By Year...") +
+                                        # scale_x_date(name="Month") +
+        scale_y_continuous(name="Count") +
+        dark_theme_bw() +
+        guides(fill=FALSE) +
+        theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #+end_src
+
+  #+NAME: climbs-by-year
+  #+CAPTION: Climbs by Year.
+  #+RESULTS:
+  [[file:png/climbing_by_year.png]]
+
+
+  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_type.png
+    climbing_table |> ggplot(aes(type, )) +
+        geom_bar(aes(fill=type)) +
+        ggtitle("By Type...") +
+                                        # scale_x_date(name="Date") +
+        scale_y_continuous(name="Count") +
+        dark_theme_bw() +
+        guides(fill=FALSE) +
+        theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #+end_src
+
+  #+NAME: climbs-by-type
+  #+CAPTION: Climbs by Type.
+  #+RESULTS:
+  [[file:png/climbing_by_type.png]]
+
+
+  #+begin_src R :session *training-R* :eval no :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_grade.png
+    climbing_table |> ggplot(aes(grade, )) +
+        geom_bar() +
+        facet_grid(type ~ .) +
+        ggtitle("By Grade...") +
+                                        # scale_x_date(name="Date") +
+        scale_y_continuous(name="Count") +
+        dark_theme_bw() +
+        guides(fill=FALSE) +
+        theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #+end_src
+
+  #+NAME: climbs-by-grade
+  #+CAPTION: Climbs by Grade.
+  #+RESULTS:
+
+  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_grade_sport.png
+    climbing_table |> dplyr::filter(type == "Sport") |>
+        ggplot(aes(grade, )) +
+        geom_bar(aes(fill=grade)) +
+        ggtitle("By Grade (Sport)...") +
+                                        # scale_x_date(name="Date") +
+        scale_y_continuous(name="Count") +
+        dark_theme_bw() +
+        guides(fill=FALSE) +
+        theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #+end_src
+
+  #+NAME: climbs-by-grade-sport
+  #+CAPTION: Climbs by Grade (Sport).
+  #+RESULTS:
+  [[file:png/climbing_by_grade_sport.png]]
+
+  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_grade_traditional.png
+    climbing_table |> dplyr::filter(type == "Traditional") |>
+        ggplot(aes(grade, )) +
+        geom_bar(aes(fill=grade)) +
+        ggtitle("By Grade (Traditional)...") +
+                                        # scale_x_date(name="Date") +
+        scale_y_continuous(name="Count") +
+        dark_theme_bw() +
+        guides(fill=FALSE) +
+        theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #+end_src
+
+  #+NAME: climbs-by-grade-traditional
+  #+CAPTION: Climbs by Grade (Traditional).
+  #+RESULTS:
+  [[file:png/climbing_by_grade_traditional.png]]
+
+
+  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_grade_bouldering.png
+    climbing_table |> dplyr::filter(type == "Bouldering") |>
+        ggplot(aes(grade)) +
+        geom_bar(aes(fill=grade)) +
+        ggtitle("By Grade (Bouldering)...") +
+                                        # scale_x_date(name="Date") +
+        scale_y_continuous(name="Count") +
+        dark_theme_bw() +
+        guides(fill=FALSE) +
+        theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #+end_src
+
+  #+NAME: climbs-by-grade-bouldering
+  #+CAPTION: Climbs by Grade (Bouldering).
+  #+RESULTS:
+  [[file:png/climbing_by_grade_bouldering.png]]
+
+
+  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_crag.png
+    climbing_table |> ggplot(aes(crag, )) +
+        geom_bar(aes(fill=crag)) +
+        ggtitle("Crags") +
+                                        # scale_x_date(name="Date") +
+        scale_y_continuous(name="Count") +
+        dark_theme_bw() +
+        guides(fill=FALSE) +
+        theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  #+end_src
+
+  #+NAME: climbs-by-crag
+  #+CAPTION: Climbs by Crag.
+  #+RESULTS:
+  [[file:png/climbing_crag.png]]
+
+
+* Links
+
+** Fingerboarding
++ [[http://eveningsends.com/five-minute-fingers/][Five Minute Fingers | Evening Sends]]
++ [[https://www.youtube.com/watch?v=XXrDQ8PCAmI][How To Build Finger Strength (SCIENCE EXPLAINED) - YouTube]]
+** Lattice/Wide Boys
++ [[https://www.youtube.com/c/LatticeTraining/videos][Lattice Training - All Videos]]
++ [[https://www.youtube.com/watch?v=hJ_LhlF9YRs][Lattice : Fingerboarding & Hangboarding: A Beginner's Guide]]
++ [[https://www.youtube.com/watch?v=GRMqKnQyfZE][Lattice : Fingerboard Training - 3 Common Mistakes]]
++ [[https://www.youtube.com/watch?v=FEq_QANqEmI][Lattice : Climbing Training At Home - What Is Best?]]
++ [[https://www.youtube.com/watch?v=AXdevbFqBuI][Get Stronger Fingers with Less Hang Time - Pete Whittaker]]
+** Dave Macleod
++ [[https://www.youtube.com/watch?v=Z5HZTN4MR-o][Dave Macleod : Hangboard for beginners]]
++ [[https://www.youtube.com/watch?v=VeKE5VH5-qg][Dave Macleod : How to Hangboard]]
++ [[https://www.youtube.com/watch?v=PebF3NyEGPc][Dave MacLeod : Hangboard 30min follow along workout intermediate/beginner]]
+** The Science of Climbing Training by Sergio Consuegra
+A good book from Vertebrate publishing. I've collated most of the bibliography into a [[file:science_of_climbing_trainining.bib][BibTeX citation file]].
+** Hoopers Beta
++ [[https://www.youtube.com/watch?v=GkBSx6iBqSM][Top 12 WORST Exercises for Climbers (THAT EVERYONE DOES!)]]
++ [[https://www.youtube.com/watch?v=W-N2Vp_7obs][A Simple Shoulder Warm-Up for Climbers]]
++ [[https://www.youtube.com/watch?v=qv9nQhyuKzk][Top 6 Exercises for Rotator Cuffs | Strong Shoulders Pt. 1]]
++ [[https://www.youtube.com/watch?v=E4xnKZXynkY][Shoulder Impingement Syndrome in Rock Climbers (SIS, Pinching in Shoulder)]]
++ [[https://www.hoopersbeta.com/][Hooper's Beta]] / [[https://www.youtube.com/c/HoopersBeta/videos][Hooper's Beta (All Videos)]]
++ [[https://www.youtube.com/watch?v=PKpweUFGlSo][Should Climbers run?]]
++ [[https://www.youtube.com/watch?v=etAwQ4jzyNY][How to NOT Get Injured Climbing (NO GYM - PRO’S ROUTINE) - YouTube]]
+** Miscellaneous
++ [[https://www.climbinginjuriessolved.com/][Solve that Injury | Dr. Lisa Erikson DC | Climbing Injuries Solved l The Climbing Doc]]
++ [[https://eveningsends.com/climb-like-a-supple-leopard-mobility-with-kelly-starrett/][Like a Supple Leopard: Climbing Mobility with Kelly Starrett]]
++ [[https://eveningsends.com/from-weak-to-strong-an-expert-gymnasts-training-guide/][From Weak to Strong: An Expert Gymnast’s Training Guide | Evening Sends]]
++ [[https://rockandice.com/rock-climbing-training/gutbusters-core-exercises-for-rock-climbing/][Gutbusters: Core Exercises for Rock Climbing - Rock and Ice]]
++ [[https://www.climber.co.uk/indoor/indoor-climbing/how-and-when-will-climbing-walls-re-open/][How and when will climbing walls re-open? | Climber Magazine]]
++ [[https://www.thebmc.co.uk/bmc-launches-covid19-recovery-plan-for-climbing--hill-walking][BMC launches Covid-19 recovery plan for climbing and hill walking]]
++ [[https://steve-mcclure.com/articles/151-training-for-old-folk][Steve McClure: Training for old folk!]]
++ [[https://alpkit.com/blogs/deeds/keeping-climbing-fit-at-home][Keeping Climbing Fit at Home – Alpkit]]
++ [[https://www.outsideonline.com/2411335/strength-training-home-exercises-rock-climbing#close][At-Home Strength Training for Rock Climbing | Outside Online]]
++ [[https://www.uphillathlete.com/free-at-home-rock-climbing-training-plan/][FREE At-Home Rock Climbing Training Plan — Uphill Athlete]]
++ [[https://www.youtube.com/watch?v=x-1OJW3OMb4][Climbers Mobility Workout]]
++ [[https://www.outsideonline.com/2399826/wellness-industry-lies-what-really-works][We've Reached Peak Wellness. Most of It Is Nonsense. | Outside Online]]
+** Shauna Coxy
++ [[https://www.youtube.com/watch?v=il_fa8DQ0R4][Mobility Warm Ups for Climbers - YouTube]]
++ [[https://www.youtube.com/watch?v=RtpugHJb71k][Fingerboard Warm Ups for Climbers - YouTube]]
++ [[https://www.youtube.com/watch?v=rA5laLQ-0Xc][Max Hang Fingerboard Sessions - YouTube]]
++ [[https://www.youtube.com/watch?v=jN6qIUD71Ls][Booty Burners for Climbers PART 1 - YouTube]]
++ [[https://www.youtube.com/watch?v=j1dq3WZ2x6o][Booty Burners for Climbers Part 2 - YouTube]]
+
+** Injuries
+
+These are now under their own page at [[id:e72589de-6f14-45d5-96fc-6a2e61354b2f][injuries]].

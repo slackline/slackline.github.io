@@ -1,0 +1,89 @@
+:PROPERTIES:
+:ID:       de39fb08-fd16-4da2-889e-e13e952c96ef
+:mtime:    20261223143340 20261223122218
+:ctime:    20261223122218
+:END:
+#+TITLE: Pilates
+#+FILETAGS: :pilates:exercise:
+
+Decided I need to improve my core strength and Pilates seemed a good choice. [[https://symmetrypilates.co.uk/][Symmetry Pilates]] run by Sam Webster are
+local so I signed up to her classes. I've found I really enjoy the classes Sam is an excellent instructor and keep it
+interesting and challenging. Since I started I've seen how we (there are regulars at the same calss) all progress
+through the movements making them harder as we get stronger by destabilising the position more to force engagement of
+the core more.
+
+Struggled with doing this in my own time, never felt I had sufficient time but then found [[https://www.waterstones.com/book/15-minute-everyday-pilates/alycea-ungaro/9781405326582][15 Minute Everyday Pilates by
+Alicia Ungaro]] and realised I didn't need to spend an hour each time. These four short (15 minute!) videos guide me throw
+a work out that I can do without feeling I've got to find a big chunk of time to focus on doing them. Often I've found
+that by the time I'm done I'm wondering why it is over so quickly and started doing two back to back. Recommend grabbing
+a copy with the DVD if you can find one.
+
+
++ [[id:ec654e94-5375-4401-9748-9b67c602eb86][Pilates 2026]]
++ [[id:7eb96657-46d8-4799-a6de-d10d54498e5e][Pilates 2025]]
++ [[id:ef10893c-44bd-496f-b09b-769c7487881b][Pilates 2024]]
++ [[id:2694cf94-524c-45f3-ac65-7004461c482a][Pilates 2023]]
++ [[id:020e4fe1-7751-453f-a589-3b7e09bd4e11][Pilates Payments]]
+
+#+INCLUDE: "log/pilates_2026.org"
+#+INCLUDE: "log/pilates_2025.org"
+#+INCLUDE: "log/pilates_2024.org"
+#+INCLUDE: "log/pilates_2023.org"
+#+INCLUDE: "log/pilates_payments.org"
+
+** Notes
+*** <2023-03-14 Tue>
+:PROPERTIES:
+:mtime:    20261223140341
+:END:
++ Lots to do on my hip flexibility, I found I was cheating and rolling on a lot of exercises rather than keeping hips
+  vertical when lying on my side, work on that.
++ Clam exercise seems really useful.
++ Lying on back with legs in table (thighs vertical, knees bent at 90-degrees) and lifting head and shoulders off the
+  ground then with arms by side short up and down motions, five whilst breathing in, five whilst breathing out. Repeat
+  ten times (i.e. 100).
++ Most floor exercises back should be in correct posture, with slight bend in lower back.
+
+* Links
+
+** Pilates
++ [[https://www.nhs.uk/conditions/nhs-fitness-studio/chronic-back-pain-pilates-exercise-video/][Back pain pilates video
+  workout - Sam Webster]]
+
+*** Pilates Anytime
++ [[https://www.pilatesanytime.com/blog/mat/the-34-pilates-mat-exercises-][The 34 Pilates Mat Exercises | Pilates
+  Anytime]]
++ [[https://www.pilatesanytime.com/blog/legacy/unpacking-the-pilates-legacy-joseph-pilates-and-the-evolution-of-contrology][Unpacking the Pilates Legacy: Joseph Pilates and the Evolution of Contrology | Pilates Anytime]]
++ /Return to Life Through Contrology/ by Joseph Pilates
+
+** Calisthenics
+*** General
+
++ [[https://www.nytimes.com/2020/10/10/at-home/exercises-for-better-sleep.html][Exercises for Better Sleep]]
++ [[https://musclewiki.com/][MuscleWiki]]
++ [[https://www.theguardian.com/lifeandstyle/2024/feb/05/touch-your-toes-six-fast-easy-ways-to-improve-your-mobility-and-live-a-longer-life][Touch your toes! Six fast, easy ways to improve your mobility – and live a longer life]]
++ [[https://www.outsideonline.com/2413554/no-equipment-bodyweight-strength-workout][Get Ripped with This No-Equipment 6-Move Workout | Outside Online]]
++ [[https://getpocket.com/explore/item/add-this-daily-ab-workout-to-your-training-routine][Add This Daily Ab Workout to Your Training Routine]]
+
+*** Recommended Routine
+
++ [[https://rr.coach/#/][Recommended Routine (RR) Coach]]
++ [[https://www.youtube.com/watch?v=8Z96BBDtPPU][Reddit BodyWeightFitness : Recommended Routine Video]]
++ [[https://drive.google.com/file/d/1IdrvTC4IqJ4Wn4GIgOWWncHhSstUoTrL/view][Reddit BodyWeightFitness : Recommended Routine CheatSheat]]
++ [[https://www.reddit.com/r/bodyweightfitness/wiki/kb/recommended_routine][Reddit BodyWeightFitness : Recommended Routine Full Description]]
+
+*** Stretching
++ [[https://theconversation.com/even-top-athletes-skip-stretching-what-amateurs-can-learn-from-the-elites-who-struggle-with-recovery-routines-280328][Even top athletes skip stretching – what amateurs can learn from the elites who struggle with recovery routines]]
++ [[https://www.precisionmovement.coach/shoulder-impingement-rehab/][Shoulder Impingement Rehab Guide - Precision Movement]]
++ [[https://getpocket.com/explore/item/9-stretches-to-relieve-lower-back-pain][9 Stretches to Relieve Lower Back Pain]]
++ [[https://www.stylist.co.uk/fitness-health/workouts/worlds-greatest-stretch/497840][The worlds greatest stretch: the one stretch you need to know]]
++ [[https://getpocket.com/explore/item/stretching-4-hip-flexor-stretches-to-reduce-tight-and-sore-hips][Stretching: 4 Hip Flexor Stretches to Reduce Tight and Sore Hips]]
++ [[https://www.stylist.co.uk/fitness-health/best-hip-stretches-how-to-stretch-hips-flexors-workouts/369293][Hip pain: 4 best hip stretches to prevent and relieve hip pain]]
++ [[https://www.youtube.com/watch?v=AheZYzk21_w][Hip flexibility is not just muscle but neural]]
+
+*** Squating
+
++ [[https://www.youtube.com/watch?v=a6Na67zUMZk][How to Asian Squat - 3 Exercises You Need - YouTube]]
++ [[https://www.youtube.com/watch?v=2_9Dbl9k-Fo][Unlock Your Asian Squat: Stretch Your Glutes with This Powerful Stretch - YouTube]]
++ [[https://www.youtube.com/watch?v=x4tns1FkcFQ][Asian Squat Tutorial: Knee Strengthening Exercises]]
++ [[https://www.uprighthealth.com/healthy-hips][The Healthy Hips Program]]

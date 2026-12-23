@@ -45,264 +45,12 @@
   ## }
 #+end_src
 
-* Goals
-** Long Term
-*** IN-PROGRESS Return to 5min/km pace
-- State "IN-PROGRESS" from "TODO"       [2022-04-10 Sun 20:21] \\
-  Made a brief return to this pace but knees started playing up, don't think it was the running, rather the kneeling
-  office chair that was the problem, have now switched to a conventional chair so lets see how I get on and if I can
-  return to running more frequently and get the pace down.
-*** TODO Rehab shoulder
-*** IN-PROGRESS Lose weight (75kg)
-- State "IN-PROGRESS" from "TODO"       [2022-04-10 Sun 20:20] \\
-  This will take time and possibly reducing my "pointless carbs" in-take (i.e. beer!)
-*** TODO Front Lever
-*** DONE <2021-04-15 Thu> Be able to run freely without worry of injury again
-CLOSED: [2023-04-16 Sun 19:26]
-- State "DONE"       from "IN-PROGRESS" [2023-04-16 Sun 19:26]
-Injured myself in January 2021 and have (as of writing) been unable to run for three months, would like
-to get back to running freely again (although unlikely to return to the ridiculous volume I was running
-when I injured myself).
-- State "IN-PROGRESS" from "TODO"       [2022-04-10 Sun 20:22] \\
-  Working on this, have to be careful how far I run, long distances definitely aggravate hip and now my knees but
-  hopefully the change in office chair at home will help with the knees.
++ [[id:ff639f97-3fd5-476d-b2d2-9e48c713b3f2][Goals]]
++ [[id:e72589de-6f14-45d5-96fc-6a2e61354b2f][Injuries]]
++ [[id:de39fb08-fd16-4da2-889e-e13e952c96ef][Pilates]]
++ 
+  
 
-*** DONE 12km woods run in an hour (i.e. with uphill)
-    CLOSED: [2021-01-03 Sun 11:10]
-    + Now done several long runs with uphill of 12km or more, passing the 12km mark in under an hour.
-*** DONE Run the Round Sheffield Walk (short version)
-    CLOSED: [2020-11-09 Mon 09:01]
-*** DONE 6km woods run in 30 minutes
-    CLOSED: [2020-10-09 Fri 14:46]
-*** DONE Reduce waist (Waist/Hip Ratio of <= 0.85)
-    CLOSED: [2020-09-03 Thu 22:37]
-*** DONE 12km in an hour (flat)
-    CLOSED: [2020-09-03 Thu 22:37]
-** Short Term
-*** IN-PROGRESS Lose weight (80kg)
-- State "IN-PROGRESS" from "TODO"       [2022-04-10 Sun 20:19] \\
-  Currently clocking in at 81.3 after a > 10km run.
-*** TODO Regular basic calisthenics workout every other day that works core, shoulder and legs.
-*** DONE <2021-05-26 Wed> 5km in half an hour (i.e. 6min/km)
-CLOSED: [2021-12-10 Fri 21:41]
-*** DONE Rehab left leg and get back into gentle running
-CLOSED: [2021-12-10 Fri 21:40]
-*** DONE 10 good form press-ups with elbows in.
-    CLOSED: [2020-09-30 Wed 09:27]
-* Injuries
-
-Dedicated page on [[id:e72589de-6f14-45d5-96fc-6a2e61354b2f][Injuries]].
-
-* Climbing (Training)
-:PROPERTIES:
-:ID:       63c286fc-5d2b-4c44-8069-1e2df0b57922
-:mtime:    20250201184340
-:ctime:    20250201184340
-:END:
-
-  Climbing statistics are for outdoor climbs only and are based on those that have been logged in [[https://www.ukclimbing.com/logbook/showlog.php?id=45235][UKClimbing Logbook]].
-  Unfortunately its not yet been possible to automatically download this file so it has to be manually downloaded.
-
-  There are various graphs showing the number of climbs by month ([[climbs-by-month]]), year ([[climbs-by-year]]), by grade
-  ([[climbs-by-grade-sport]], [[climbs-by-grade-traditional]], [[climbs-by-grade-bouldering]]) and by crag ([[climbs-by-crag]]).
-
-** Log
-#+begin_src R :session *training-R* :eval yes :exports none :results output silent
-    climbing_table <- read_excel('data/xls/slacky_Logbook.xls')
-    names(climbing_table) <- c("climb", "grade", "style", "partner", "notes", "date", "crag")
-    climbing_table <- climbing_table |>
-        separate(grade, into=c("grade", "technical_orig", "stars"), sep=" ", remove=TRUE) |>
-        mutate(date = dmy(date),
-               month = month(date),
-               year = year(date),
-               first = as.numeric(substr(grade, 1, 1)),
-               type = ifelse(is.na(first), "Traditional", "Sport"),
-               type = ifelse(substr(grade, 1, 1) == "f", "Bouldering", type),
-               technical = technical_orig,
-               technical = ifelse(technical_orig == "" | is.na(technical_orig), grade, technical_orig),
-               technical_sport = ifelse(!is.na(first), technical, NA),
-               technical = ifelse(is.na(first) & is.na(as.numeric(substr(technical_orig, 1, 1))), NA, technical)) |>
-        select(climb, grade, technical, technical_sport, stars, type, style, partner, notes, date, crag, month, year)
-    # climbing_table |> select(climb, grade, technical, technical_sport)
-#+end_src
-*** 2023
-#+CAPTION: Logging training and climbing
-| Date             | Routes/Sets        | Notes                                                         |
-|------------------+--------------------+---------------------------------------------------------------|
-| <2023-04-13 Thu> | 5b, 5b, 5b, 5b, 6a | Two weeks of noticeably impacts stamina/endurance!            |
-|                  | 5c, 6a+, 6a+       | Was knackering, and arms stupidly pumped. 6a+'s were actually |
-|                  | 5b, 6a+, 6a+       | 6b's that I didn't finish properly.                           |
-|                  | 6a, 6a, 4c         |                                                               |
-|------------------+--------------------+---------------------------------------------------------------|
-| <2023-04-06 Thu> |                    | No climbing Northumberland.                                   |
-|------------------+--------------------+---------------------------------------------------------------|
-| <2023-03-30 Thu> |                    | Heeley Boulder with Ben and Dan.                              |
-|------------------+--------------------+---------------------------------------------------------------|
-| <2023-03-23 Thu> | 5b+,5b+, 5b+       | Not too bad, felt pumped towards the end of most climbs and   |
-|                  | 5b, 6b, 5a         | definitely knackered towards the end but never too pumped.    |
-|                  | 6a, 6b, 5c+        | Climbed slowly and under control and remembered to breath!    |
-|                  | 5a+, 6a+, 6a+      |                                                               |
-|                  | 6a+, 6a+, 6a+      |                                                               |
-|------------------+--------------------+---------------------------------------------------------------|
-| <2023-03-16 Thu> | 5b+,5b+,5b+        | Knackering, never felt massively pumped on anything really.   |
-|                  | 5b, 6a, 5b         | Need to climb slower to simulate trad climbing, but temper    |
-|                  | 6a, 6b, 5c+        | against the benefit of pushing through and continuing whilst  |
-|                  | 5b+, 6a, 6a        | pumped.                                                       |
-|                  | 6a, 6a, 5b         | Met Henry (Stanage, Tower Chimney) again, nice friendly guy.  |
-|------------------+--------------------+---------------------------------------------------------------|
-** Summary
-#+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_date.png
-    climbing_table |> ggplot(aes(date, )) +
-        geom_bar() +
-        ggtitle("Climbs") +
-        scale_x_date(name="Date") +
-        scale_y_continuous(name="Count") +
-        dark_theme_bw() +
-        guides(fill=FALSE) +
-        theme(axis.text.x = element_text(angle = 270, hjust = 1))
-  #+end_src
-
-  #+NAME: climbs-by-date
-  #+CAPTION: Climbs by Date.
-  #+RESULTS:
-  [[file:png/climbing_by_date.png]]
-
-
-  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_month.png
-    climbing_table |> ggplot(aes(month, )) +
-        geom_bar(aes(fill=month)) +
-        ggtitle("By Month...") +
-                                        # scale_x_date(name="Month") +
-        scale_y_continuous(name="Count") +
-        dark_theme_bw() +
-        guides(fill=FALSE) +
-        theme(axis.text.x = element_text(angle = 90, hjust = 1))
-  #+end_src
-
-  #+NAME: climbs-by-month
-  #+CAPTION: Climbs by Month.
-  #+RESULTS:
-  [[file:png/climbing_by_month.png]]
-
-
-  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_year.png
-    climbing_table |> ggplot(aes(year, )) +
-        geom_bar(aes(fill=year)) +
-        ggtitle("By Year...") +
-                                        # scale_x_date(name="Month") +
-        scale_y_continuous(name="Count") +
-        dark_theme_bw() +
-        guides(fill=FALSE) +
-        theme(axis.text.x = element_text(angle = 90, hjust = 1))
-  #+end_src
-
-  #+NAME: climbs-by-year
-  #+CAPTION: Climbs by Year.
-  #+RESULTS:
-  [[file:png/climbing_by_year.png]]
-
-
-  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_type.png
-    climbing_table |> ggplot(aes(type, )) +
-        geom_bar(aes(fill=type)) +
-        ggtitle("By Type...") +
-                                        # scale_x_date(name="Date") +
-        scale_y_continuous(name="Count") +
-        dark_theme_bw() +
-        guides(fill=FALSE) +
-        theme(axis.text.x = element_text(angle = 90, hjust = 1))
-  #+end_src
-
-  #+NAME: climbs-by-type
-  #+CAPTION: Climbs by Type.
-  #+RESULTS:
-  [[file:png/climbing_by_type.png]]
-
-
-  #+begin_src R :session *training-R* :eval no :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_grade.png
-    climbing_table |> ggplot(aes(grade, )) +
-        geom_bar() +
-        facet_grid(type ~ .) +
-        ggtitle("By Grade...") +
-                                        # scale_x_date(name="Date") +
-        scale_y_continuous(name="Count") +
-        dark_theme_bw() +
-        guides(fill=FALSE) +
-        theme(axis.text.x = element_text(angle = 90, hjust = 1))
-  #+end_src
-
-  #+NAME: climbs-by-grade
-  #+CAPTION: Climbs by Grade.
-  #+RESULTS:
-
-  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_grade_sport.png
-    climbing_table |> dplyr::filter(type == "Sport") |>
-        ggplot(aes(grade, )) +
-        geom_bar(aes(fill=grade)) +
-        ggtitle("By Grade (Sport)...") +
-                                        # scale_x_date(name="Date") +
-        scale_y_continuous(name="Count") +
-        dark_theme_bw() +
-        guides(fill=FALSE) +
-        theme(axis.text.x = element_text(angle = 90, hjust = 1))
-  #+end_src
-
-  #+NAME: climbs-by-grade-sport
-  #+CAPTION: Climbs by Grade (Sport).
-  #+RESULTS:
-  [[file:png/climbing_by_grade_sport.png]]
-
-  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_grade_traditional.png
-    climbing_table |> dplyr::filter(type == "Traditional") |>
-        ggplot(aes(grade, )) +
-        geom_bar(aes(fill=grade)) +
-        ggtitle("By Grade (Traditional)...") +
-                                        # scale_x_date(name="Date") +
-        scale_y_continuous(name="Count") +
-        dark_theme_bw() +
-        guides(fill=FALSE) +
-        theme(axis.text.x = element_text(angle = 90, hjust = 1))
-  #+end_src
-
-  #+NAME: climbs-by-grade-traditional
-  #+CAPTION: Climbs by Grade (Traditional).
-  #+RESULTS:
-  [[file:png/climbing_by_grade_traditional.png]]
-
-
-  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_by_grade_bouldering.png
-    climbing_table |> dplyr::filter(type == "Bouldering") |>
-        ggplot(aes(grade)) +
-        geom_bar(aes(fill=grade)) +
-        ggtitle("By Grade (Bouldering)...") +
-                                        # scale_x_date(name="Date") +
-        scale_y_continuous(name="Count") +
-        dark_theme_bw() +
-        guides(fill=FALSE) +
-        theme(axis.text.x = element_text(angle = 90, hjust = 1))
-  #+end_src
-
-  #+NAME: climbs-by-grade-bouldering
-  #+CAPTION: Climbs by Grade (Bouldering).
-  #+RESULTS:
-  [[file:png/climbing_by_grade_bouldering.png]]
-
-
-  #+begin_src R :session *training-R* :eval yes :exports results :width 1024 :height 768 :results output graphics file :file png/climbing_crag.png
-    climbing_table |> ggplot(aes(crag, )) +
-        geom_bar(aes(fill=crag)) +
-        ggtitle("Crags") +
-                                        # scale_x_date(name="Date") +
-        scale_y_continuous(name="Count") +
-        dark_theme_bw() +
-        guides(fill=FALSE) +
-        theme(axis.text.x = element_text(angle = 90, hjust = 1))
-  #+end_src
-
-  #+NAME: climbs-by-crag
-  #+CAPTION: Climbs by Crag.
-  #+RESULTS:
-  [[file:png/climbing_crag.png]]
 
 * Running
 :PROPERTIES:
@@ -763,48 +511,6 @@ running_table |> ggplot(aes(year_week)) +
 #+NAME: running-weekly-runs
 #+CAPTION: Runs per week
 #+RESULTS:
-
-* Pilates
-:PROPERTIES:
-:ID:       de39fb08-fd16-4da2-889e-e13e952c96ef
-:mtime:    20261223122218
-:ctime:    20261223122218
-:END:
-
-Decided I need to improve my core strength and Pilates seemed a good choice. [[https://symmetrypilates.co.uk/][Symmetry Pilates]] run by Sam Webster are
-local so I signed up to her classes. I've found I really enjoy the classes Sam is an excellent instructor and keep it
-interesting and challenging. Since I started I've seen how we (there are regulars at the same calss) all progress
-through the movements making them harder as we get stronger by destabilising the position more to force engagement of
-the core more.
-
-Struggled with doing this in my own time, never felt I had sufficient time but then found [[https://www.waterstones.com/book/15-minute-everyday-pilates/alycea-ungaro/9781405326582][15 Minute Everyday Pilates by
-Alicia Ungaro]] and realised I didn't need to spend an hour each time. These four short (15 minute!) videos guide me throw
-a work out that I can do without feeling I've got to find a big chunk of time to focus on doing them. Often I've found
-that by the time I'm done I'm wondering why it is over so quickly and started doing two back to back. Recommend grabbing
-a copy with the DVD if you can find one.
-
-
-+ [[id:ec654e94-5375-4401-9748-9b67c602eb86][Pilates 2026]]
-+ [[id:7eb96657-46d8-4799-a6de-d10d54498e5e][Pilates 2025]]
-+ [[id:ef10893c-44bd-496f-b09b-769c7487881b][Pilates 2024]]
-+ [[id:2694cf94-524c-45f3-ac65-7004461c482a][Pilates 2023]]
-+ [[id:020e4fe1-7751-453f-a589-3b7e09bd4e11][Pilates Payments]]
-
-#+INCLUDE: "log/pilates_2026.org"
-#+INCLUDE: "log/pilates_2025.org"
-#+INCLUDE: "log/pilates_2024.org"
-#+INCLUDE: "log/pilates_2023.org"
-#+INCLUDE: "log/pilates_payments.org"
-
-** Notes
-*** <2023-03-14 Tue>
-+ Lots to do on my hip flexibility, I found I was cheating and rolling on a lot of exercises rather than keeping hips
-  vertical when lying on my side, work on that.
-+ Clam exercise seems really useful.
-+ Lying on back with legs in table (thighs vertical, knees bent at 90-degrees) and lifting head and shoulders off the
-  ground then with arms by side short up and down motions, five whilst breathing in, five whilst breathing out. Repeat
-  ten times (i.e. 100).
-+ Most floor exercises back should be in correct posture, with slight bend in lower back.
 
 * Cycling
 
@@ -1412,52 +1118,6 @@ days.
 
 Various pieces and resources I've read (or intend to).
 ** Climbing
-*** Fingerboarding
-+ [[http://eveningsends.com/five-minute-fingers/][Five Minute Fingers | Evening Sends]]
-+ [[https://www.youtube.com/watch?v=XXrDQ8PCAmI][How To Build Finger Strength (SCIENCE EXPLAINED) - YouTube]]
-*** Lattice/Wide Boys
-+ [[https://www.youtube.com/c/LatticeTraining/videos][Lattice Training - All Videos]]
-+ [[https://www.youtube.com/watch?v=hJ_LhlF9YRs][Lattice : Fingerboarding & Hangboarding: A Beginner's Guide]]
-+ [[https://www.youtube.com/watch?v=GRMqKnQyfZE][Lattice : Fingerboard Training - 3 Common Mistakes]]
-+ [[https://www.youtube.com/watch?v=FEq_QANqEmI][Lattice : Climbing Training At Home - What Is Best?]]
-+ [[https://www.youtube.com/watch?v=AXdevbFqBuI][Get Stronger Fingers with Less Hang Time - Pete Whittaker]]
-*** Dave Macleod
-+ [[https://www.youtube.com/watch?v=Z5HZTN4MR-o][Dave Macleod : Hangboard for beginners]]
-+ [[https://www.youtube.com/watch?v=VeKE5VH5-qg][Dave Macleod : How to Hangboard]]
-+ [[https://www.youtube.com/watch?v=PebF3NyEGPc][Dave MacLeod : Hangboard 30min follow along workout intermediate/beginner]]
-*** The Science of Climbing Training by Sergio Consuegra
-A good book from Vertebrate publishing. I've collated most of the bibliography into a [[file:science_of_climbing_trainining.bib][BibTeX citation file]].
-*** Hoopers Beta
-+ [[https://www.youtube.com/watch?v=GkBSx6iBqSM][Top 12 WORST Exercises for Climbers (THAT EVERYONE DOES!)]]
-+ [[https://www.youtube.com/watch?v=W-N2Vp_7obs][A Simple Shoulder Warm-Up for Climbers]]
-+ [[https://www.youtube.com/watch?v=qv9nQhyuKzk][Top 6 Exercises for Rotator Cuffs | Strong Shoulders Pt. 1]]
-+ [[https://www.youtube.com/watch?v=E4xnKZXynkY][Shoulder Impingement Syndrome in Rock Climbers (SIS, Pinching in Shoulder)]]
-+ [[https://www.hoopersbeta.com/][Hooper's Beta]] / [[https://www.youtube.com/c/HoopersBeta/videos][Hooper's Beta (All Videos)]]
-+ [[https://www.youtube.com/watch?v=PKpweUFGlSo][Should Climbers run?]]
-+ [[https://www.youtube.com/watch?v=etAwQ4jzyNY][How to NOT Get Injured Climbing (NO GYM - PRO’S ROUTINE) - YouTube]]
-*** Miscellaneous
-+ [[https://www.climbinginjuriessolved.com/][Solve that Injury | Dr. Lisa Erikson DC | Climbing Injuries Solved l The Climbing Doc]]
-+ [[https://eveningsends.com/climb-like-a-supple-leopard-mobility-with-kelly-starrett/][Like a Supple Leopard: Climbing Mobility with Kelly Starrett]]
-+ [[https://eveningsends.com/from-weak-to-strong-an-expert-gymnasts-training-guide/][From Weak to Strong: An Expert Gymnast’s Training Guide | Evening Sends]]
-+ [[https://rockandice.com/rock-climbing-training/gutbusters-core-exercises-for-rock-climbing/][Gutbusters: Core Exercises for Rock Climbing - Rock and Ice]]
-+ [[https://www.climber.co.uk/indoor/indoor-climbing/how-and-when-will-climbing-walls-re-open/][How and when will climbing walls re-open? | Climber Magazine]]
-+ [[https://www.thebmc.co.uk/bmc-launches-covid19-recovery-plan-for-climbing--hill-walking][BMC launches Covid-19 recovery plan for climbing and hill walking]]
-+ [[https://steve-mcclure.com/articles/151-training-for-old-folk][Steve McClure: Training for old folk!]]
-+ [[https://alpkit.com/blogs/deeds/keeping-climbing-fit-at-home][Keeping Climbing Fit at Home – Alpkit]]
-+ [[https://www.outsideonline.com/2411335/strength-training-home-exercises-rock-climbing#close][At-Home Strength Training for Rock Climbing | Outside Online]]
-+ [[https://www.uphillathlete.com/free-at-home-rock-climbing-training-plan/][FREE At-Home Rock Climbing Training Plan — Uphill Athlete]]
-+ [[https://www.youtube.com/watch?v=x-1OJW3OMb4][Climbers Mobility Workout]]
-+ [[https://www.outsideonline.com/2399826/wellness-industry-lies-what-really-works][We've Reached Peak Wellness. Most of It Is Nonsense. | Outside Online]]
-*** Shauna Coxy
-+ [[https://www.youtube.com/watch?v=il_fa8DQ0R4][Mobility Warm Ups for Climbers - YouTube]]
-+ [[https://www.youtube.com/watch?v=RtpugHJb71k][Fingerboard Warm Ups for Climbers - YouTube]]
-+ [[https://www.youtube.com/watch?v=rA5laLQ-0Xc][Max Hang Fingerboard Sessions - YouTube]]
-+ [[https://www.youtube.com/watch?v=jN6qIUD71Ls][Booty Burners for Climbers PART 1 - YouTube]]
-+ [[https://www.youtube.com/watch?v=j1dq3WZ2x6o][Booty Burners for Climbers Part 2 - YouTube]]
-
-*** Injuries
-
-These are now under their own page at [[id:e72589de-6f14-45d5-96fc-6a2e61354b2f][injuries]].
 
 ** Running
 
@@ -1475,47 +1135,6 @@ These are now under their own page at [[id:e72589de-6f14-45d5-96fc-6a2e61354b2f]
 + <2020-12-16 Wed> [[https://www.irishtimes.com/news/science/evolved-to-run-but-not-to-exercise-1.4412604][Evolved to run – but not to exercise]]
 + [[https://www.ukclimbing.com/articles/features/more_than_a_font_rest_day_trois_pignons_and_the_25_bosses-16345][UKC Articles - FEATURE: More Than a Font Rest Day: Trois Pignons and the 25 Bosses]]
 
-** Calisthenics
-*** General
-
-+ [[https://www.nytimes.com/2020/10/10/at-home/exercises-for-better-sleep.html][Exercises for Better Sleep]]
-+ [[https://musclewiki.com/][MuscleWiki]]
-+ [[https://www.theguardian.com/lifeandstyle/2024/feb/05/touch-your-toes-six-fast-easy-ways-to-improve-your-mobility-and-live-a-longer-life][Touch your toes! Six fast, easy ways to improve your mobility – and live a longer life]]
-+ [[https://www.outsideonline.com/2413554/no-equipment-bodyweight-strength-workout][Get Ripped with This No-Equipment 6-Move Workout | Outside Online]]
-+ [[https://getpocket.com/explore/item/add-this-daily-ab-workout-to-your-training-routine][Add This Daily Ab Workout to Your Training Routine]]
-
-*** Recommended Routine
-
-+ [[https://rr.coach/#/][Recommended Routine (RR) Coach]]
-+ [[https://www.youtube.com/watch?v=8Z96BBDtPPU][Reddit BodyWeightFitness : Recommended Routine Video]]
-+ [[https://drive.google.com/file/d/1IdrvTC4IqJ4Wn4GIgOWWncHhSstUoTrL/view][Reddit BodyWeightFitness : Recommended Routine CheatSheat]]
-+ [[https://www.reddit.com/r/bodyweightfitness/wiki/kb/recommended_routine][Reddit BodyWeightFitness : Recommended Routine Full Description]]
-
-*** Stretching
-+ [[https://theconversation.com/even-top-athletes-skip-stretching-what-amateurs-can-learn-from-the-elites-who-struggle-with-recovery-routines-280328][Even top athletes skip stretching – what amateurs can learn from the elites who struggle with recovery routines]]
-+ [[https://www.precisionmovement.coach/shoulder-impingement-rehab/][Shoulder Impingement Rehab Guide - Precision Movement]]
-+ [[https://getpocket.com/explore/item/9-stretches-to-relieve-lower-back-pain][9 Stretches to Relieve Lower Back Pain]]
-+ [[https://www.stylist.co.uk/fitness-health/workouts/worlds-greatest-stretch/497840][The worlds greatest stretch: the one stretch you need to know]]
-+ [[https://getpocket.com/explore/item/stretching-4-hip-flexor-stretches-to-reduce-tight-and-sore-hips][Stretching: 4 Hip Flexor Stretches to Reduce Tight and Sore Hips]]
-+ [[https://www.stylist.co.uk/fitness-health/best-hip-stretches-how-to-stretch-hips-flexors-workouts/369293][Hip pain: 4 best hip stretches to prevent and relieve hip pain]]
-+ [[https://www.youtube.com/watch?v=AheZYzk21_w][Hip flexibility is not just muscle but neural]]
-
-*** Squating
-
-+ [[https://www.youtube.com/watch?v=a6Na67zUMZk][How to Asian Squat - 3 Exercises You Need - YouTube]]
-+ [[https://www.youtube.com/watch?v=2_9Dbl9k-Fo][Unlock Your Asian Squat: Stretch Your Glutes with This Powerful Stretch - YouTube]]
-+ [[https://www.youtube.com/watch?v=x4tns1FkcFQ][Asian Squat Tutorial: Knee Strengthening Exercises]]
-+ [[https://www.uprighthealth.com/healthy-hips][The Healthy Hips Program]]
-
-** Pilates
-+ [[https://www.nhs.uk/conditions/nhs-fitness-studio/chronic-back-pain-pilates-exercise-video/][Back pain pilates video
-  workout - Sam Webster]]
-
-*** Pilates Anytime
-+ [[https://www.pilatesanytime.com/blog/mat/the-34-pilates-mat-exercises-][The 34 Pilates Mat Exercises | Pilates
-  Anytime]]
-+ [[https://www.pilatesanytime.com/blog/legacy/unpacking-the-pilates-legacy-joseph-pilates-and-the-evolution-of-contrology][Unpacking the Pilates Legacy: Joseph Pilates and the Evolution of Contrology | Pilates Anytime]]
-+ /Return to Life Through Contrology/ by Joseph Pilates
 
 ** Swimming
 *** Outdoors
@@ -1568,6 +1187,9 @@ These are now under their own page at [[id:e72589de-6f14-45d5-96fc-6a2e61354b2f]
 + [[https://quantixed.org/2026/01/03/running-around-an-r-package-to-analyse-garmin-running-data/][Running Around: an R package to analyse Garmin running data – quantixed]]
 
 ** The Guardian
+:PROPERTIES:
+:mtime:    20261223143319
+:END:
 
 + [[https://www.theguardian.com/lifeandstyle/2026/oct/10/strength-stretches-expert-tips-to-make-you-a-better-runner][Expert tips to make you a better runner - start slow, enlist a friend, choose strength over stretches | Running | The
   Guardian]]
