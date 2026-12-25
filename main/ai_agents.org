@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       a916807b-112d-40c3-81fd-f0d4c6e45712
-:mtime:    20261118164542 20261014075944 20261007100700 20251221212010 20250829223727 20250807163224 20250715130557 20250613202156
+:mtime:    20261225222515 20261118164542 20261014075944 20261007100700 20251221212010 20250829223727 20250807163224 20250715130557 20250613202156
 :ctime:    20250613202156
 :END:
 #+TITLE: AI Agents
@@ -164,3 +164,8 @@ found as having occurred to at least [[https://simonwillison.net/2026/Feb/15/cog
 ** Tools
 
 + [[https://github.com/google/skills][google/skills: Agent Skills for Google products and technologies]]
+
+** Emacs
+
++ [[https://dirk.eddelbuettel.com/blog/2026/12/24/#062_programming_with_lumen][Thinking inside the box]] Blog post by Dirk Eddelbuettel on using [[id:315e51e1-9ad0-469a-a434-9ed9288889bb][Proton]]'s "/Lumen/" model from within [[id:754f25a5-3429-4504-8a17-4efea1568eba][Emacs]] (as well as
+  RStudio and Poistron).
