@@ -1,0 +1,30 @@
+:PROPERTIES:
+:ID:       6ad8b53a-d6fc-440f-8170-c2a2f57c8fe2
+:mtime:    20261225070719
+:ctime:    20261225070719
+:END:
+#+TITLE: Emacs Yasnippet
+#+DATE: [2026-12-25 Fri]
+#+FILETAGS: :emacs:yasnippet:snippets:
+
+[[https://joaotavora.github.io/yasnippet/][Yasnippet]] is a templating system for [[id:754f25a5-3429-4504-8a17-4efea1568eba][Emacs]] that allows you to define custom code to be inserted into documents when you
+type short key sequences and hit ~<Tab>~.
+
+
+* Embed Code
+
+You can embed Emacs Lisp code to be evaluated with ~`(...)`~. For example the following inserts the current date/time.
+
+#+CAPTION: Insert an org-mode ~#+DATE~ property with the current date/time using Yasnippet.
+#+BEGIN_EXAMPLE
+#+DATE: `(format-date-time "%Y-%d-%m %H:%M")`
+#+END_EXAMPLE
+
+* Links
+
++ [[https://joaotavora.github.io/yasnippet/][Yasnippet]] Yet another snippet extension
+
+** Tips
+
++ [[https://stackoverflow.com/a/57797861/1444043][Yasnippet insert the current date - StackOverflow]]
++ [[https://emacs.stackexchange.com/a/27161/10100][Insert current date with yasnippet - Emacs StackExchange]]
