@@ -1,0 +1,16 @@
+:PROPERTIES:
+:ID:       94b41c4f-fbcf-4125-be76-1b905e358c56
+:mtime:    20261226192810
+:ctime:    20261226192810
+:END:
+#+TITLE: AI Intellectual Debt
+#+DATE: [2026-12-26 Sat]
+#+FILETAGS: :ai:learning:intellectual:debt:
+
+Links on learning and intellectual debt incurred from AI
+
++ <2026-12-22 Tue> [[https://medium.com/berkman-klein-center/from-technical-debt-to-intellectual-debt-in-ai-e05ac56a502c][Intellectual Debt: With Great Power Comes Great Ignorance | by Jonathan Zittrain]]
++ <2026-12-08 Tue> [[https://www.noemamag.com/intellectual-debt-after-generative-ai/][Intellectual Debt After Generative AI]]
++ [[https://datavizf25.classes.andrewheiss.com/news/2025-12-10_faqs_week-15.html][Andrew Heiss Data Visualisation with R FAQs]] - has a great overview of why you need to learn to code before you can use
+  "generative AI" as a tool to help you code.
++ [[https://skybert.net/aifail/dont-fear-the-pointer/][Don't Fear the Pointer | skybert.net]] - how the author didn't learn from the generative AI example.
