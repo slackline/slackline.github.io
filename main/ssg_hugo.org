@@ -1,0 +1,14 @@
+:PROPERTIES:
+:ID:       20bf7b98-e8a7-43a4-8c18-10bc8d75c2e6
+:mtime:    20261226194200
+:ctime:    20261226194200
+:END:
+#+TITLE: Hugo
+#+DATE: [2026-12-26 Sat]
+#+FILETAGS: :hugo:staticsite:website:go:
+
+[[https://gohugo.io/][Hugo]] is a static site generator for rendering [[id:0c371287-128d-4e46-8128-b2d4f5fc604c][Markdown]] websites using [[id:3ef233c9-2d33-44d8-89ec-463e2631240c][Go]].
+
+* Links
+
++ [[https://gohugo.io/][Hugo]]

@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       0c371287-128d-4e46-8128-b2d4f5fc604c
-:mtime:    20251029144553 20250923220805 20250219081429 20250116155044 20231210114502 20230331125517 20230103103308 20221212181558
+:mtime:    20261226200704 20251029144553 20250923220805 20250219081429 20250116155044 20231210114502 20230331125517 20230103103308 20221212181558
 :ctime:    20221212181558
 :END:
 #+TITLE: Markdown
@@ -123,6 +123,12 @@ a nice feature which will output annotations in a format that GitHub understands
 Pull Requests. I'm yet to use this so can't comment but will be looking into it and have a feeling it might replace my
 use of ~markdownlint-cli2~.
 
+* Websites
+
+Markdown underpins lots of static site generators.
+
++ [[id:20bf7b98-e8a7-43a4-8c18-10bc8d75c2e6][Hugo]]
++ [[id:baa96d30-e152-4e46-a794-a9657f108314][Zensical]]
 
 * Links
 
@@ -141,3 +147,7 @@ use of ~markdownlint-cli2~.
 ** Miscellaneous
 
 + [[https://karl-voit.at/2025/08/17/Markdown-disaster/][Markdown Is a Disaster: Why and What to Do Instead]]
+
+** Websites
+
+[[https://sorenpeter.codeberg.page/zensical-on-git-pages/][Publish Zensical to Codeberg Pages using Forgejo Actions - Publish Zensical to Codeberg Pages using Forgejo Actions]]

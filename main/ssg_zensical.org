@@ -1,0 +1,41 @@
+:PROPERTIES:
+:ID:       baa96d30-e152-4e46-a794-a9657f108314
+:mtime:    20261226200638
+:ctime:    20261226200638
+:END:
+#+TITLE: Zensical
+#+DATE: [2026-12-26 Sat]
+#+FILETAGS: :zensical:staticsite:markdown:website:
+
+[[https://zensical.org/][Zensical]] is a static site generator written in [[id:3469c33e-7c61-46c7-b01e-655695f3b93c][Rust]] for rendering webpages written in [[id:0c371287-128d-4e46-8128-b2d4f5fc604c][Markdown]]. Its blazingly fast and
+is backwards compatible with [[https://squidfunk.github.io/mkdocs-material/][Material for MkDocs]] and stemmed from the re-write of Mkdocs which rendered Material for
+Mkdocs [[https://squidfunk.github.io/mkdocs-material/blog/2025/11/05/zensical/][incompatible]].
+
+* Building and Deploying
+
+** GitHub
+
+** Codeberg
+
+You can build and deploy your site to [[id:3150b126-53ea-43db-b726-981ad0d314eb][Codeberg Pages]]. Simple step-by-step [[https://sorenpeter.codeberg.page/zensical-on-git-pages/][guide]] should get you there.
+
+* Deployments
+
+Places where I've deployed sites using Zensical
+
++ [[https://yggdrasil-materials.github.io/ratatosk/][Ratatosk]]
++ [[https://afm-spm.github.io/AFMSlicer/][AFMSlicer]]
++ [[https://slackline.codeberg.page/pcc-admin][pcc-admin]]
+
+* Links
+
++ [[https://zensical.org/][Zensical]]
+
+** Material for Mkdocs
+
++ [[https://squidfunk.github.io/mkdocs-material/][Material for MkDocs]]
++ [[https://squidfunk.github.io/mkdocs-material/blog/2025/11/05/zensical/][Zensical - A modern static site generator - Material for MkDocs]]
+
+** Publishing
+
++ [[https://sorenpeter.codeberg.page/zensical-on-git-pages/][Publish Zensical to Codeberg Pages using Forgejo Actions]] ([[https://web.archive.org/web/20261226180531/https://sorenpeter.codeberg.page/zensical-on-git-pages/][archived]])
