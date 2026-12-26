@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       64dd20f0-ce02-4fe5-9ddc-ffdfd60ef936
-:mtime:    20261018090837
+:mtime:    20261226200707 20261018090837
 :ctime:    20261018090837
 :END:
 #+TITLE: Git Pages
@@ -10,10 +10,33 @@
 [[https://codeberg.org/git-pages/git-pages][Git Pages]] is a scalable static site server for [[id:3c905838-8de4-4bb6-9171-98c1332456be][Git]] [[id:28ffcc43-9dff-4de8-a211-277c5346a642][Forges]], it is the default method used by [[id:240b85db-27c9-4848-9d3f-c3be841a193b][Codeberg]] to host static
 sites.
 
+* Zensical
+
+I've started using [[https://zensical.org/][Zensical]] for many Markdown based sites and found a very useful page [[https://sorenpeter.codeberg.page/zensical-on-git-pages/][Publish Zensical to Codeberg
+Pages using Forgejo Actions]] and this worked perfectly for such sites. Nothing to improve on (its been [[https://web.archive.org/web/20261226180531/https://sorenpeter.codeberg.page/zensical-on-git-pages/][archived]] for
+posterity).
+
+
+* Emacs
+
+
 * Links
 
-+ [[https://codeberg.org/git-pages/git-pages][Git Pages]]
++ [[https://git-pages.org/][Introduction - git-pages static site server [WIP]]]
+
+** Repositories
+
++ [[https://codeberg.org/git-pages/git-pages][git-pages/git-pages]]
++ [[https://codeberg.org/git-pages/git-pages-cli][git-pages/git-pages-cli]]
++ [[https://codeberg.org/git-pages/action][git-pages/action: Forgejo Action for uploading a directory to a git-pages site - Codeberg.org]]
+
+** Server and deployment
+
++ [[https://codeberg.org/git-pages/-/packages][Docker containers]]
++ [[https://git-pages.org/running-a-server/][server administrator's guide]]
 
 ** Useful
 
 + [[https://codeberg.org/whateverthing/static-site-with-bouncer][whateverthing/static-site-with-bouncer: A repository template for setting up a GitPages-based static site with an Apex Domain redirect bouncer. - Codeberg.org]]
++ [[https://aartaka.me/codeberg-pages-2.html][Codeberg Pages 2: Setting Up Subdomain for git-pages Back-end]]
++ [[https://sorenpeter.codeberg.page/zensical-on-git-pages/][Publish Zensical to Codeberg Pages using Forgejo Actions]]

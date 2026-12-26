@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       3150b126-53ea-43db-b726-981ad0d314eb
-:mtime:    20261018091410 20251111091447 20250928115426 20250920213838 20250920080647 20250917073007
+:mtime:    20261226194416 20261018091410 20251111091447 20250928115426 20250920213838 20250920080647 20250917073007
 :ctime:    20250917073007
 :END:
 #+TITLE: Codeberg Pages
@@ -56,10 +56,13 @@ Another useful article is [[https://docs.codeberg.org/integrations/read-the-docs
 
 ** Howtos
 
++ [[https://sorenpeter.codeberg.page/zensical-on-git-pages/][Publish Zensical to Codeberg Pages using Forgejo Actions]] ([[https://web.archive.org/web/20261226180531/https://sorenpeter.codeberg.page/zensical-on-git-pages/][archived]])
 + [[https://andre601.ch/blog/2023/11-05-using-codeberg-pages/][How to use Codeberg Pages for MkDocs - Andre_601]]
 + [[https://docs.codeberg.org/integrations/read-the-docs/][Integrating with Read the Docs | Codeberg Documentation]]
 + [[https://aartaka.me/codeberg-pages.html][Codeberg Pages with SSL and Custom Domain]]
 + [[https://aartaka.me/codeberg-pages-2.html][Codeberg Pages 2: Setting Up Subdomain for git-pages Back-end]]
++ [[https://scy.name/blog/2025/11/git-worktree.html][Rendering your static website into a separate branch in a subdirectory - scy’s website]]
+
 
 ** Misc
 
