@@ -1,0 +1,30 @@
+:PROPERTIES:
+:ID:       c794521c-e1ad-4b87-9eab-2d32fd286998
+:mtime:    20261227092736
+:ctime:    20261227092736
+:END:
+#+TITLE: Magit Log
+#+DATE: [2026-12-27 Sun]
+#+FILETAGS: :emacs:magit:log:
+
+Unsurprisingly [[https://docs.magit.vc/magit/Logging.html][logging in Magit]] is well supported.
+
+* Logs
+
+Use ~l~ from a Magit buffer to start looking at logs, you'll get a transient asking you what branch you want to look at
+and there are convenient short cuts. The default display has a graph.
+
+* Reflog
+
+The [[id:f1395f5b-ba1d-4b32-99e4-f0b107f50a0d][Git Reflog]] is an in-depth view of /all/ commits/changes that have been made in the history, including resets,
+rebasing etc.
+
+I don't use it often but came across a [[https://nrw.social/@HaraldKi/117846571155565353][post on Mastodon]] that suggested going through this sequence ~l C-x l R 1 C-g~to
+add ~R~ to the log transient. I cross-checked the [[https://docs.magit.vc/magit/Logging.html][Magit Manual - Logging]] and you can get to the reflog from the logging
+transient with ~l r~ too.
+
+What was interesting was the ~l C-x~ which opens up another strange transient that I've not come across before
+
+* Links
+
++ [[https://docs.magit.vc/magit/Logging.html][Magit User Manual - Logging]]
