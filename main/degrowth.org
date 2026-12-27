@@ -1,5 +1,7 @@
 :PROPERTIES:
 :ID:       2dc2cc35-c60b-47a6-b897-65c08eb46345
+:mtime:    20261227201130
+:ctime:    20261227201130
 :END:
 #+TITLE: Degrowth
 #+FILETAGS: :environment:pollution:degrowth:renewable:energy:capitalism:
@@ -10,6 +12,9 @@
 
 [[https://www.dannydorling.org/books/SLOWDOWN/][Slowdown]] going into the change in economic output that the western world is experiencing.
 
+** Research
+
++  [[https://www.sciencedirect.com/science/article/pii/S2452292924000493][How much growth is required to achieve good lives for all?]] (https://doi.org/10.1016/j.wdp.2024.100612)
 
 * Links
 
