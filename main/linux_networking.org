@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       4dd02747-0388-488b-9297-ba81dbff1581
-:mtime:    20251102212844 20251019171005 20230309185747
+:mtime:    20261227211218 20251102212844 20251019171005 20230309185747
 :ctime:    20230309185747
 :END:
 #+TITLE: Linux Networking
@@ -69,6 +69,7 @@ to sign in. My gratitude to my colleague Will Furnass for this solution.
 ** Speed Tests
 
 + [[https://librespeed.org/][LibreSpeed]] Free, non-tracking speed tests of your network connection.
++ [[https://roughlyhere.com/][RoughlyHere]]
 
 ** History
 
