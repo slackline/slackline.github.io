@@ -24,6 +24,10 @@ a lot of useful functions available in base R and its worth knowing your way aro
 + [[id:81a69f9a-207c-41fc-8c2b-913f0743141c][Functions]]
 + [[id:97404282-b80a-41bf-af28-3f5558b06b81][Plotting]]
 
+* Scripts
+
++ [[id:6850b196-e170-486c-874d-e1f3a99f7ee7][Littler]]
+
 * Data Manipulations
 
 + [[id:b4510762-8409-4e5e-8ee8-c27574977772][Tidyverse]]

@@ -1,0 +1,12 @@
+:PROPERTIES:
+:ID:       6850b196-e170-486c-874d-e1f3a99f7ee7
+:mtime:    20261228212650
+:ctime:    20261228212650
+:END:
+#+TITLE: R Littler
+#+DATE: [2026-12-28 Mon]
+#+FILETAGS: :R:script:
+
+* Links
+
++ [[https://dirk.eddelbuettel.com/code/littler.html][littler: a scripting front-end for GNU R]]
