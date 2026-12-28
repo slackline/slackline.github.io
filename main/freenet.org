@@ -1,0 +1,32 @@
+:PROPERTIES:
+:ID:       41317553-45f2-460d-8524-0ead7292fb53
+:mtime:    20261228213624
+:ctime:    20261228213624
+:END:
+#+TITLE: Freenet
+#+DATE: [2026-12-28 Mon]
+#+FILETAGS: :decentralised:p2p:
+
+* Install
+
+** [[id:a53fa3c5-f091-4715-a1a4-a94071407abf][Arch Linux]]
+
+Available in [[https://aur.archlinux.org/packages/freenet][AUR - Freenet]]
+
+#+CAPTION: Cloning Freenet from AUR and installing
+#+begin_example
+git clone https://aur.archlinux.org/freenet.git
+cd freenet
+makepkg -sri
+#+end_example
+
+** [[id:44b32b4e-1bef-49eb-b53c-86d9129cb29a][Gentoo]]
+
+#+CAPTION: Installing under
+#+begin_example
+emerge -av freenet
+#+end_example
+
+* Links
+
++ [[https://freenet.org/][Freenet]]
