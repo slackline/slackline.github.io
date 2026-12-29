@@ -366,6 +366,7 @@ found useful.
 ** Articles
 
 + [[https://www.mdpi.com/2075-1729/12/5/648][The R Language: An Engine for Bioinformatics and Data Science]]
++ [[https://arxiv.org/abs/2612.45205][Mostly Stable: On the Health and Evolution of the 28 Year Old R Ecosystem]] (Pre-print)
 
 ** Generative Art
 
