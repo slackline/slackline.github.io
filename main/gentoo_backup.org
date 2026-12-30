@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       2cd95fb8-7268-4ae4-84a0-a688d7b2ad55
-:mtime:    20261230124523 20261230112929
+:mtime:    20261230215440 20261230185847 20261230124523 20261230112929
 :ctime:    20261230112929
 :END:
 #+TITLE: Gentoo Backup
@@ -120,5 +120,42 @@ I've a lot of garbage collected overtime so figured I'd exclude some of this so 
 
 #+CAPTION: Copying existing ~/home~ partition
 #+begin_example
-rsync -av /home/* /mnt/icybox/home/. --exclude-from=""
+rsync -av /home/* /mnt/icybox/home/. --exclude-from="/path/to/exclude-files-home.txt"
 #+end_example
+
+The Gentoo Wiki on making [[https://wiki.gentoo.org/wiki/Advanced_backup_using_rsnaphot][backups with rsnapshots]] has a useful list of files to exclude, I adapted it to give the
+following list and included ~/home/~ which is backed up to a separate partition.
+
+#+CAPTION: Excludes when backing up the root (~/~) partition.
+#+begin_example
+/dev/*
+/home/*
+/lost+found
+/mnt/8tb/*
+/mnt/data/*
+/mnt/music/*
+/mnt/video/*
+/mnt/pics/*
+/mnt/work/*
+/proc/*
+/run/*
+/sys/*
+/tmp/*
+/var/tmp/portage/*
+/var/lock/*
+/var/run/*
+#+end_example
+
+Then backup using the following. I would strongly recommend using ~-n~ flag first and paying close attention to what is
+being backed up as it may reveal more directory paths to add to ~exxclude-files-from-root.txt~
+
+#+CAPTION: Backing up root (~/~) partition but excluding ~/home/~ and other directories.
+#+begin_example
+rsync -av / /mnt/icybox/. --exclude-from="/path/to/exclude-files-root.txt"
+#+end_example
+
+
+** To remove
+
++ ~tmp/entracte~
++ ~tmp/gentoo/~
