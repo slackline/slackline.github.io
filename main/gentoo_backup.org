@@ -1,0 +1,124 @@
+:PROPERTIES:
+:ID:       2cd95fb8-7268-4ae4-84a0-a688d7b2ad55
+:mtime:    20261230124523 20261230112929
+:ctime:    20261230112929
+:END:
+#+TITLE: Gentoo Backup
+#+DATE: [2026-12-30 Wed]
+#+FILETAGS: :gentoo:linux:backup:luks:encryption:cloning:
+
+Backing up Gentoo system install to an additional drive.
+
+* Setup
+
+The existing drive is an internal NVMe, the target is also an NVMe but as I've only one slot on the motherboard I've
+housed it in an [[https://icybox.de/en/products/ib-2817m-c32][IcyBox Dual M.2 Enclosure]] (future proofing so I can clone NVMe's with greater ease in the future!)
+
+#+CAPTION: Device, Partition sizes and mount points.
+| Mount Point | Existing                | Target                         |
+|-------------+-------------------------+--------------------------------|
+| ~/~         | ~/dev/nvme0n1p1~ (80G)  | ~/dev/sdg2~ (200G) ~/mnt/nvm2~ |
+| ~/boot~     | ~/dev/nvme0n1p2~ (200M) | ~/dev/sdg1~ (500M) ~/mnt/nvm1~ |
+| ~/home~     | ~/dev/nvme0n1p3~ (80G)  | ~/dev/sdg3~ (1.7T) ~/mnt/nvm3~ |
+
+* Disk Setup
+
+** Partition
+
+Partition the target hard drive, I like to use ~cfdisk~ to do this as I find it more intuitive than ~fdisk~ but the
+later works as does ~gparted~. Rather than creating the partitions directly I created two physical partitions, a 500M
+EFI partition for booting from and the remainder of the disk was a Linux LVM which I then encrypted and created logical
+volumes within once unencrypted.
+
+#+begin_example shell
+kimura /etc # fdisk -l /dev/sdg
+Disk /dev/sdg: 1.86 TiB, 2048408248320 bytes, 4000797360 sectors
+Disk model: VMe SAMSUNG 2048
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+Disklabel type: gpt
+Disk identifier: C1F2B102-4AB2-4C4F-B5F0-3E63A755A445
+
+Device       Start        End    Sectors  Size Type
+/dev/sdg1     2048    1026047    1024000  500M EFI System
+/dev/sdg2  1026048 4000796671 3999770624  1.9T Linux LVM
+#+end_example
+
+** Encrypting Partition
+
+The [[https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#LVM_on_LUKS][Encrypting an entire system - LVM on LUKS]] article is instructive on how to do this.
+
+#+begin_example shell
+cryptsetup luksFormat /dev/sdg2       # You will be propmted for the password twice
+cryptsetup open /dev/sdg2 cryptlvm    # Unencrypts the partition, you'll be prompted for the password
+#+end_example
+
+If you ever get a message about the device being in use you can list the devices and find what needs stopping.
+
+#+CAPTION: Listng block devices in use and stopping them with ~cryptsetup~
+#+begin_example
+lsblk -o NAME,TYPE,FSTYPE,SIZE,MODEL,MOUNTPOINT /dev/sdg
+dmsetup ls --tree
+cryptsetup close cryptlvm
+#+end_example
+
+** Prepare logical volumes
+
+#+CAPTION: Create a physical volume (not required if returning to a chrooted environment to fix things).
+#+begin_example shell
+pvcreate /dev/mapper/cryptlvm
+#+end_example
+
+#+CAPTION: Create a volume group
+#+begin_example shell
+vgcreate kimura /dev/mapper/cryptlvm
+#+end_example
+
+Create logical volumes (not required if returning to a chrooted environment to fix things).
+
+#+CAPTION: Create logical volumes within the encrypted partition.
+#+begin_example shell
+lvcreate -L 200G -n root kimura
+lvcreate -L 64G -n swap kimura
+lvcreate -l 100%FREE -n home kimura
+lvreduce -L -256M kimura/home      # Leave 256Mb for e2scrub as advised
+#+end_example
+
+Format file systems (not required if returning to a chrooted environment to fix things).
+
+#+CAPTION: Make filesystem and swap.
+#+begin_example shell
+mkfs.ext4 /dev/kimura/root
+mkfs.ext4 /dev/kimura/home
+mkfs.fat -F32 /dev/sdg1
+mkswap /dev/kimura/swap
+#+end_example
+
+Mount partitions (omit ~--mkdir~ if you return to a chrooted environment to fix things).
+
+#+CAPTION: Mount unencrypted logical partitions and boot partition.
+#+begin_example shell
+    mkdir /mnt/icybox/
+mount /dev/kimura/root /mnt/icybox
+mount --mkdir /dev/kimura/home /mnt/icybox/home
+mount --mkdir /dev/sdg1 /mnt/icybox/boot
+#+end_example
+
+
+* Copying
+
+The drives are encrypted and setup we can now copy files over. We need to make sure that we preserve the ~uid~/~gid~ of
+all files so that the permissions are correct and they are readable by the correct user(s) once we reboot.
+
+[[id:39d2f425-88e3-40a6-86ff-1866d8587221][Rsync]] is the perfect tool for this as it preserves the group and user IDs (see the ~--numeric-ids~ option if
+transferring between systems where the underlying numeric values may differ even if the usernames are the same).
+
+I've a lot of garbage collected overtime so figured I'd exclude some of this so created an `exclude-files.txt`.
+
+
+
+#+CAPTION: Copying existing ~/home~ partition
+#+begin_example
+rsync -av /home/* /mnt/icybox/home/. --exclude-from=""
+#+end_example

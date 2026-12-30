@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       84523969-a4c2-4349-ac23-09894939ed54
-:mtime:    20260904205617 20250904090550 20250828195848 20250730074100 20250602185001 20250521223306 20250506220715 20250505214317 20250505201149 20250504210440 20250504195919 20250502222446 20250414200336 20250407182036 20250407150731 20250407083437 20250406200453 20250406180541 20250406134048 20250406120730
+:mtime:    20261230120423 20260904205617 20250904090550 20250828195848 20250730074100 20250602185001 20250521223306 20250506220715 20250505214317 20250505201149 20250504210440 20250504195919 20250502222446 20250414200336 20250407182036 20250407150731 20250407083437 20250406200453 20250406180541 20250406134048 20250406120730
 :ctime:    20250406120730
 :END:
 #+TITLE: Arch Linux - T490
@@ -15,39 +15,39 @@ After booting the install media a few key steps are required before getting star
 
 ** Keyboard layout
 
-#+begin_src
+#+begin_example shell
 localectl list-keymaps
 loadkeys uk
-#+end_src
+#+end_example
 
 ** Verify boot mode
-#+begin_src
+#+begin_example shell
 cat /sys/firmware/efi/fw_platform_size
 64
-#+end_src
+#+end_example
 
 ** Connect to Wifi
 
 Using [[https://wiki.archlinux.org/title/Iwd#iwctl][iwctl]]
 
-#+begin_src
+#+begin_example shell
 iwctl
 device list
 device wlan0 set-property Powered on
 station wlan0 scan
 station wlan0 get-networks
 station wlan0 connect <SSID>
-#+end_src
+#+end_example
 
 You will typically be prompted for the password.
 
 ** Update system clock
 
-#+begin_src
+#+begin_example shell
 timedatectl
 timedatectl list-timezones
 timedatectl set-timezone Europe/London
-#+end_src
+#+end_example
 ** Partition Disks
 
 I wanted to encrypt my harddrives so split it into two, one for ~/boot~ and the other that is encrypted using LUKS and
@@ -57,7 +57,7 @@ partition (so that I could suspend to disk).
 Initial partitioning was done using ~cfdisk~ so no explicit commands as its a TUI, but you could do this using ~fdisk~
 (I'm just too lazy to learn and remember all the steps!). This left me with...
 
-#+begin_src
+#+begin_example shell
 fdisk -l /dev/sda
 Disk /dev/sda: 953.87 GiB, 1024209543168 bytes, 2000409264 sectors
 Disk model: HX1TSSDM2
@@ -70,105 +70,105 @@ Disk Identifier: ####
 Device       Start        End    Sectors   Size Type
 /dev/sda1     2048    1050623    1048576   512M EFI System
 /dev/sda2  1050624 2000408575 1999357952 953.4G Linux LVM
-#+end_src
+#+end_example
 
 
 *** Encrypting Partition
 
 The [[https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#LVM_on_LUKS][Encrypting an entire system - LVM on LUKS]] article is instructive on how to do this.
 
-#+begin_src
-cryptsetup luksFormat /dev/sda2       # You will be propmted for the password twice
+#+begin_example shell
+cryptsetup luksFormat /dev/sda2       # You will be prompted for the password twice
 cryptsetup open /dev/sda2 cryptlvm    # Unencrypts the partition, you'll be prompted for the password
-#+end_src
+#+end_example
 
 *** Prepare logical volumes
 
 Create a physical volume (not required if returning to a chrooted environment to fix things).
 
-#+begin_src
+#+begin_example shell
 pvcreate /dev/mapper/cryptlvm
-#+end_src
+#+end_example
 
 Create a volume group
 
-#+begin_src
+#+begin_example shell
 vgcreate crow /dev/mapper/cryptlvm
-#+end_src
+#+end_example
 
 Create logical volumes (not required if returning to a chrooted environment to fix things).
 
-#+begin_src
+#+begin_example shell
 lvcreate -L 100G -n root crow
 lvcreate -L 32G -n swap crow
 lvcreate -l 100%FREE -n home crow
 lvreduce -L -256M crow/home      # Leave 256Mb for e2scrub as advised
-#+end_src
+#+end_example
 
 Format file systems (not required if returning to a chrooted environment to fix things).
 
-#+begin_src
+#+begin_example shell
 mkfs.ext4 /dev/crow/root
 mkfs.ext4 /dev/crow/home
 mkfs.fat -F32 /dev/sda1
 mkswap /dev/crow/swap
-#+end_src
+#+end_example
 
 Mount partitions (omit ~--mkdir~ if you return to a chrooted environment to fix things).
 
-#+begin_src
+#+begin_example shell
 mount /dev/crow/root /mnt
 mount --mkdir /dev/crow/home /mnt/home
 mount --mkdir /dev/sda1 /mnt/boot
 swapon /dev/crow/swap
-#+end_src
+#+end_example
 
 
 * Installation
 
 Select mirrors
 
-#+begin_src
+#+begin_example shell
 reflector
-#+end_src
+#+end_example
 
 Install essential packages (you can include here anything you know you will want)
 
-#+begin_src
+#+begin_example shell
 pacstrap -K /mnt base linux linux-firmware nano emacs lsd bat networkmanager grub efibootmgr etckeeper
-#+end_src
+#+end_example
 
 * Configure the System
 
 Generate a ~/etc/fstab~ on the target drives, if you would rather use disk labels than UUID's then replace ~-U~ with
 ~-L~ (note that you should have mounted the drives under ~/mnt~ first for this to work).
 
-#+begin_src
+#+begin_example shell
 genfstab -U /mnt >> /mnt/etc/fstab
-#+end_src
+#+end_example
 
 Change ~root~ to the the mounted partitions.
 
-#+begin_src
+#+begin_example shell
 arch-chroot /mnt/
-#+end_src
+#+end_example
 
 
 Set the timezone
 
-#+begin_src
+#+begin_example shell
 ln -sf /usr/share/zoneinfo/Europe/London /etc/localtime
 hwclock --systohc
-#+end_src
+#+end_example
 
 Locallisation
 
 Edit ~/etc/locale.gen~, I'm in the UK so opted for ~en_GB.UTF-8~
 
-#+begin_src
+#+begin_example shell
 en_GB-UTF-8 UTF-8
 en_GB ISO-8829-1
-#+end_src
+#+end_example
 
 ** Kernel Configuration
 
@@ -178,9 +178,9 @@ documented under [[https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entir
 ~/etc/default/grub~ file and add the ~cryptdevice~ and ~root~ parameters to ~GRUB_CMDLINE_LINUX_DEFAULT=""~ .
 You can find the ~device-UUID~ by looking at ~ls -lha /dev/disk/by-uuid~
 
-#+begin_src
+#+begin_example shell
 cryptdevice=UUID=<device-UUID>:cryptlvm root=/dev/crow/root
-#+end_src
+#+end_example
 
 You also need to configure ~mkinitcpio~ to use the appropriate hooks (~keyboard~, ~encrypte~ and ~lvm2~) to handle
 these as well as ~keymap~ and ~consolefont~ if you have configured these. Add these hooks to the ~/etc/mkinitcpio.conf~
@@ -188,25 +188,25 @@ these as well as ~keymap~ and ~consolefont~ if you have configured these. Add th
 options are slightly different, refer to the [[https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#Configuring_mkinitcpio_3][documentation]] for details).
 
 
-#+begin_src
+#+begin_example shell
 HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block encrypt lvm2 filesystems fsck)
-#+end_src
+#+end_example
 
 ** Network Time Protocol
 
-#+begin_src
+#+begin_example shell
 pacman -Syu ntp
 systemctl enable --now ntpd.service
-#+end_src
+#+end_example
 
 ** Reboot
 
 Exit the ~chroot~ environment and reboot.
 
-#+begin_src
+#+begin_example shell
 exit
 reboot
-#+end_src
+#+end_example
 
 * Post Installation
 
@@ -220,9 +220,9 @@ I found the keymap was not correctly configured on rebooting and as a consequenc
 command line characters such as ~|~ (pipe)  or ~-~. These were reset quickly within the session with ~loadkeys uk~ but
 to make it permanent required.
 
-#+begin_src
+#+begin_example shell
 localectl set-keymap uk
-#+end_src
+#+end_example
 
 In reality though I was using/expecting the wrong keymap, the model I have actually has a US layout (I discovered this
 after buying a [[id:0b7373ce-724c-40f0-8432-f8dbbbad95fc][US-QWERTY/Arabic Ergonomic 4000]] keyboard which has the same layout).
@@ -237,22 +237,22 @@ the time in to escape characters. It is available via ~Alt-Gr + -~, that is the 
 I found that I wasn't able to configure NetworkManager from within the ~chroot~ because I couldn't start the ~systemd~
 module...by virtue of being within the ~chroot~. Enable the service and use ~nmtui~ to configure your connection.
 
-#+begin_src
+#+begin_example shell
 systemctl enable --now NetworkManager.service
 nmtui
-#+end_src
+#+end_example
 
 ** Firmware Update
 
 You can update firmware using [[https://wiki.archlinux.org/title/Fwupd][fwupd]].
 
-#+begin_src
+#+begin_example shell
 fwupdmgr get-devices
 fwupdmgr refresh
 fwupdmgr get-updates
 fwupdmgr update
 
-#+end_src
+#+end_example
 
 ** Install Programs
 
@@ -261,7 +261,7 @@ installed so I could create a user account with that as the default shell but op
 the same time.
 
 
-#+begin_src
+#+begin_example shell
 pacman -Syu \
   alsa-utils \
   base-devel \
@@ -306,17 +306,17 @@ pacman -Syu \
   wireplumber \
   yadm \
   zsh
-#+end_src
+#+end_example
 
 *** Treesitter and Language Servers
 
-#+begin_src
+#+begin_example shell
 sudo pacman -Syu yaml-language-server
 cd ~ && mkdir aur cd && aur
 git clone https://aur.archlinux.org/ltex-ls-plus-bin.git
 cd ltex-ls-plus-bin
 makepkg -sri
-#+end_src
+#+end_example
 
 *** Audio
 
@@ -337,10 +337,10 @@ You then have to choose between [[https://wiki.archlinux.org/title/PulseAudio][P
 + ~wireplumber~
 + ~pwvucontrol~ (optional, available from AUR)
 
-#+begin_src
+#+begin_example shell
 pacman -R pulseaudio pulseaudio-alsa pavucontrol
 pacman -Syu pipewire pipewire-alsa pipewire-audio wireplumber
-#+end_src
+#+end_example
 
 Reboot and you should get some useful output from ~pactl info~ (as user).
 
@@ -358,10 +358,10 @@ tried this (yet) so can't comment.
 It's useful to setup a user account at this point so you can SSH in and continue making changes (I prefer using my
 desktops ergonomic keyboard where possible). Useful instructions on [[https://wiki.archlinux.org/title/Users_and_groups#User_management][Users and groups#User management]].
 
-#+begin_src
+#+begin_example shell
 useradd -m -G audio,users,wheel, -s /usr/bin/zsh <username>
 passwd <username>
-#+end_src
+#+end_example
 
 
 ** SSH Configuration
@@ -369,19 +369,19 @@ passwd <username>
 [[id:ae1e9b97-feb0-4f1a-b804-b89edaf5a790][SSH]] configuration can be used to improve security by editing some fields in ~/etc/ssh/sshd_config~. Only set
 ~PasswordAuthentication no~ /after/ you have copied SSH keys to the target and added them to ~~/.ssh/auhtorized_keys~.
 
-#+begin_src
+#+begin_example shell
 PermitRootLogin no
 Port ###
 PasswordAuthentication no  # although only /after/ you have setup a user account and transferred keys.
 Port ###    # set the port on which connections are made to something other than the default (which is ~22~).
 X11Forwarding false
-#+end_src
+#+end_example
 
 Remember to ~systemctl restart sshd.service~ after making changes. Make sure to add the appropriate configuration in
 your ~/.ssh/config~ so that all other hosts can use the correct ports. The following sets a host name and associates it
 with and IP address and Port, sets the username and SSH key as well as setting up SSH and GnuPG forwarding.
 
-#+begin_src
+#+begin_example shell
 Host crow
      HostName 192.168.0.###
      Port ###
@@ -389,31 +389,31 @@ Host crow
      IdentityFile ~/.ssh/id_ed25519
      ForwardAgent yes
      RemoteForward /run/user/1000/gnupg/S.gpg-agent /run/user/1000/gnupg/S.gpg-agent.extra
-#+end_src
+#+end_example
 
 In ~/etc/ssh/sshd_config~ you can also set the following which removes stale sockets when forwarding (see [[id:ce08bd82-0146-49cb-8a64-048ffe7210f2][GnuPG]] for more
 information).
 
-#+begin_src
+#+begin_example shell
 # Remove stale sockets to facilitate GPG forwarding
 StreamLocalBindUnlink yes
-#+end_src
+#+end_example
 
 *** Beyond Dotfiles
 
 I've some things I deliberately /don't/ keep in my dotfiles repositories like my private SSH and GPG keys. They can be
 securely copied over after setting up and configuring SSH using ~rsync~ which makes life a little easier.
 
-#+begin_src
+#+begin_example shell
 rsync -av {~/.gnupg} crow:~/.
-#+end_src
+#+end_example
 
 
 ** Install more Programmes
 
 There is of course a lot more that I use, so lets install them.
 
-#+begin_src
+#+begin_example shell
 BROWSERS=(lynx nyxt vivaldi browserpass-firefox browserpass-chromium)
 FONTS=(ttf-font-awesome-5 ttf-material-design-icons ttf-weather-icons ttf-octicons ttf-atom-file-icons ttf-all-the-icons
        ttf-hack)
@@ -440,13 +440,13 @@ pacman -Syu \
 "${YUBIKEY[@]}" \
 "${XFCE4[@]}" \
 
-#+end_src
+#+end_example
 
 *** Windowing
 
 First check what the graphics device is.
 
-#+begin_src
+#+begin_example shell
 [root@crow .config]# lspci -v -nn -d ::03xx
 00:02.0 VGA compatible controller [0300]: Intel Corporation WhiskeyLake-U GT2 [UHD Graphics 620] [8086:3ea0] (rev 02) (prog-if 00 [VGA controller])
         Subsystem: Lenovo Device [17aa:2279]
@@ -464,7 +464,7 @@ First check what the graphics device is.
         Capabilities: [300] Page Request Interface (PRI)
         Kernel driver in use: i915
         Kernel modules: i915
-#+end_src
+#+end_example
 
 From this it seems the Intel graphics driver ~xf86-video-intel~ ([[https://wiki.archlinux.org/title/Intel_graphics#Installation][Intel graphics]]) along with ~mesa~ would be the way to
 go but I tried that and it resulted in errors about the ~i965~ driver not being available. This [[https://bbs.archlinux.org/viewtopic.php?id=291537][thread]] indicates that
@@ -485,14 +485,14 @@ login screen. Progress!!!
 
 Not everything I use is in ~core~ or ~extra~ so there are a few more to install.
 
-#+begin_src bash
+#+begin_example shell bash
   cd ~ && mkdir aur && cd aur
   for pkg in [ "jj" "librewolf-bin"| ]; do
     git clone https://aur.archlinux.org/${pkg}.git
     cd ${pkg}
     makepkg -sri
   done
-#+end_src
+#+end_example
 
 * Configuration
 
@@ -507,13 +507,13 @@ I have a repository of my [[https://gitlab.com/nshephard/dotfiles][dotfiles]] an
 [[id:01336e19-dc8a-41ca-8534-6a790b39b1b6][NixOS - HomeManager]] for this but unless I need to spin up VMs regularly and set them up I don't need the convenience of
 declarative configurations right at the moment).
 
-#+begin_src
+#+begin_example shell
 cd ~
 git clone git@gitlab.com:nshephard/dotfiles
 cd dotfiles
 stow -n .
 stow .
-#+end_src
+#+end_example
 
 ** Fingerprint Scanner
 
@@ -522,11 +522,11 @@ the account edit ~/etc/group~ and add the user to the end of the line that begin
 
 Now add ~auth      sufficient pam_fprintd.so~ to the following files so they read...
 
-#+begin_src
+#+begin_example shell
 auth      sufficient pam_fprintd.so
 auth      include   system-login
 ...
-#+end_src
+#+end_example
 
 + ~/etc/pam.d/lightdm~
 + ~/etc/pam.d/system-auth~
@@ -536,17 +536,17 @@ auth      include   system-login
 Restrict who can enroll fingerprints with the following in
 ~/etc/polkit-1/rules.d/50-net.reactivated.fprint.device.enroll.rules~.
 
-#+begin_src
+#+begin_example shell
 polkit.addRule(function (action, subject) {
   if (action.id == "net.reactivated.fprint.device.enroll") {
     return subject.user == "root" ? polkit.Result.YES : polkit.Result.NO
   }
 })
-#+end_src
+#+end_example
 
 Then as ~root~ enroll fingers with...
 
-#+begin_src
+#+begin_example shell
 fprintd-enroll -f right-index-finger neil
 fprintd-enroll -f left-index-finger neil
 
@@ -555,16 +555,16 @@ fprintd-delete "$USER"
 for finger in {left,right}-{thumb,{index,middle,ring,little}-finger}; do
   fprintd-enroll -f "$finger" "$USER";
 done
-#+end_src
+#+end_example
 
 ** Yubikey
 
 You /have/ to make sure that the ~pcscd~ service is enabled for a Yubikey to work if you have moved you [[id:ce08bd82-0146-49cb-8a64-048ffe7210f2][GnuPG]] keys to
 your key.
 
-#+begin_src
+#+begin_example shell
 systemctl enable --now pcscd.service
-#+end_src
+#+end_example
 
 * Links
 
