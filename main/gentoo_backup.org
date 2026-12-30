@@ -99,12 +99,23 @@ Mount partitions (omit ~--mkdir~ if you return to a chrooted environment to fix 
 
 #+CAPTION: Mount unencrypted logical partitions and boot partition.
 #+begin_example shell
-    mkdir /mnt/icybox/
+mkdir /mnt/icybox/
 mount /dev/kimura/root /mnt/icybox
 mount --mkdir /dev/kimura/home /mnt/icybox/home
 mount --mkdir /dev/sdg1 /mnt/icybox/boot
 #+end_example
 
+*** Rebooting
+
+If you have to reboot and remount things all you need to do is...
+
+#+CAPTION: Mounting existing encrypted partitions
+#+begin_example
+cryptsetup open /dev/sdg2 cryptlvm    # Unencrypts the partition, you'll be prompted for the password
+mount /dev/kimura/root /mnt/icybox
+mount /dev/kimura/home /mnt/icybox/home
+mount /dev/sdg1 /mnt/icybox/boot
+#+end_example
 
 * Copying
 
