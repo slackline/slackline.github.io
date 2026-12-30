@@ -1,0 +1,46 @@
+:PROPERTIES:
+:ID:       bf2dc106-3d6c-4cdc-80d6-4405b2f5661c
+:mtime:    20261230101505
+:ctime:    20261230101505
+:END:
+#+TITLE: FOSS Licenses
+#+DATE: [2026-12-30 Wed]
+#+FILETAGS: :foss:licenses:licensing:
+
+* Licenses
+
+** Creative Commons
+
+** EU Public License
+
+[[https://interoperable-europe.ec.europa.eu/collection/eupl][EUPL]]
+
+** GNU GPLv3
+
+[[https://www.gnu.org/licenses/gpl-3.0.en.html][The GNU General Public License v3.0 - GNU Project - Free Software Foundation]] is the current version of the original
+copy-left license.
+
+** Filthy Human Hands
+
+[[https://whirling.top/fhh/][Filthy Human Hands License v1.0]]  is meant to prevent AI scraping, it being used by those who are racist, facist, sexist,
+trans/homo-phobic or it being used and modified by "large" (> 50) commercial entities.
+
+** MIT
+
+[[https://mit-license.org/][MIT License]]
+
+** WTFPL
+
+[[https://www.wtfpl.net/][Do What the Fuck You Want to Public License]] sounds like parody but its not, its a valid license just as all others
+are. As the name suggests, its quite permissive.
+
+* Approval and Identifiers
+
+The Open Source Initiative (OSI) [[https://opensource.org/licenses][approve licenses]] and there are [[https://spdx.org/licenses/][Software Package Data Exchange (SPDX) Identifiers]]
+associated with each license.
+
+* Links
+
+** Blogs
+
++ [[https://chronicles.mad-scientist.club/tales/confessions-of-a-former-gpl-zealot/][Confessions of a former GPL zealot - Chronicae Novis Rebus]]
