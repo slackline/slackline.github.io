@@ -1,12 +1,14 @@
 :PROPERTIES:
 :ID:       80b19a83-2f8c-4442-a55c-6708c7dab921
+:mtime:    20261230092740
+:ctime:    20261230092740
 :END:
 #+TITLE: Magisk
 #+FILETAGS: :android:magisk:root:
 
 * Patching
 
-When following the [[https://topjohnwu.github.io/Magisk/install.html][Insallation instructions]] I found that Motorola devices do not have a "fastboot" mode, instead you
+When following the [[https://topjohnwu.github.io/Magisk/install.html][Installation instructions]] I found that Motorola devices do not have a "fastboot" mode, instead you
 need to reboot to "bootloader" and flash the image. Once this has been done reboot using the phone to Recovery
 /before/ booting into the system.
 

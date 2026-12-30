@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       65c60c32-dcc3-4d6b-a074-bb076fd4db24
-:mtime:    20250306063826 20240930074826
+:mtime:    20261230101552 20261229152150 20250306063826 20240930074826
 :ctime:    20240930074826
 :END:
 #+TITLE: Motorolla G7 Plus
@@ -9,10 +9,121 @@
 * Upgrade
 
 The [[https://wiki.lineageos.org/devices/lake/upgrade/][LineageOS Wiki]] has excellent instructions on upgrading. As noted it appears to hang at 47%, just be patient and let
-it finish in its own time and remember to flash ~MindTheGapps~. After an upgrade you lose ~root~ so have to go through
+it finish in its own time and remember to flash ~MindTheGapps~ if you want to install Google apps and services. If not
+install . After an upgrade you lose ~root~ so have to go through
 [[https://topjohnwu.github.io/Magisk/install.html][installing Magisk]] again.
 
+* Flashing without GApps
+
+I wanted to tryout [[id:86e356e8-931f-40f7-9393-13a89c22c00d][LineageOS]] without GApps to move further away from Google's services so opted to flash this old phone
+anew following the instructions. I opted _not_ to flash ~MindTheGapps~ and instead after rebooting install ~microg~
+
+** PIN problems
+
+I found on trying to set a PIN a toast appeared with ~annot change credential while factory reset protection is active~
+turns out this is because the Factory Reset performed during install /didn't/ wipe the "Factory Reset Protection"
+partition.
+
+The solution, in the [[https://wiki.lineageos.org/faq#i-am-having-weird-errors-apps-wont-install-developer-settings-crash-and-the-screen-lock-has-strange-error-messages][FAQ]], is to enable USB Debugging, reboot to recovery, ~adb -d shell~ and run the ~wipe-frp~ command.
+
+I could then set PIN and Pattern to lock the phone.
+
+** microG
+
+I installed these using ~adb~
+
+#+CAPTION: Installing ~.apk~ using ~adb~
+#+begin_example
+❱ adb install com.android.vending-85222538.apk
+Performing Streamed Install
+Success
+❱ adb install com.google.android.gms-252432038.apk
+Performing Streamed Install
+Success#
++end_example
+
+** F-droid
+
+#+CAPTION: Installing F-Droid using ~adb~
+#+begin_example
+❱ adb install ../F-Droid.apk
+Performing Streamed Install
+Success
+#+end_example
+
+** Restoring Apps
+
+On my phone I use [[https://f-droid.org/en/packages/com.machiav3lli.backup/][Neo Backup]] to make a full backup of apps and data.
+
+You have to have ~root~ access enabled on your device in order to use Neo Backup. I use [[id:80b19a83-2f8c-4442-a55c-6708c7dab921][Magisk]] and so installed that.
+
+I then...
+
++ Copy the backup from my current phone to my computer (I actually have use [[id:be393585-6c62-4ce9-9fba-15e4d1c472cb][SyncThing]] to keep this in sync between phone
+  and computer 😉)
++ Use ~adb push /path/to/NeoBackup /storage/self/primary/.~ to copy the files to the new phone.
++ Install F-Droid and install Neo Backup, grant all required permissions, including root access to NeoBackup from
+  Magisk.
++ Restore all apps (excluding those from Google!).
+
+Some apps need to be hidden from Magisk so they don't know the phone is rooted to work (viz. banking apps and some media
+streaming).
+
+*** Gotcha!
+
+39 apps failed to restore on first attempt. Also restoring all apps installed a bunch of apps I didn't recognise. This
+is because I have Neo Backup scheduled to perform periodic backups and it captured some apps that I had tried out but then removed but they remained in the archive.
+
+Most failed because ~base.apk~ was missing. Those I've removed this time round are...
+
+| Failed                             | To be Removed   |
+|------------------------------------+-----------------|
+| Bematist                           | CoMaps          |
+| CastLab                            | Emborg          |
+| Discogs                            | EVMap           |
+| FT                                 | FloatDeck       |
+| Fauxx                              | Food Tracker    |
+| Fossify Gallery                    | Forkyz          |
+| ITV Player                         | FTPClient       |
+| Marmalade                          | RyanAir         |
+| Metronome                          | LG ThinQ        |
+| NHS Online                         | Offi Directions |
+| Network Survey                     | Offi Plans      |
+| Onloc                              | Offi Stations   |
+| OpenSudoku                         | QuickWeather    |
+| OpenTracks                         | Salmon          |
+| OwnTracks (device protected files) | StandardNotes   |
+| Proton Calendar                    | Vimeo           |
+| Proton Drive                       | WifiAnalyzer    |
+| ShroomID                           | Windy           |
+| Sigen                              | SimpleLogin     |
+| SolidExplorer                      | PrivateKit      |
+| Sunup                              |                 |
+| SyncthingFork                      |                 |
+| WeConnect                          |                 |
+| WhoBird                            |                 |
+| YouTube                            |                 |
+| btools.routingapp (Brouter ?)      |                 |
+| com.b44t.messenger                 |                 |
+| com.hutchinson3g.sundae (Smarty)   |                 |
+| com.mkulesh.onpc (?)               |                 |
+| dev.lbeernaert.youhavemailb (?)    |                 |
+| eBay                               |                 |
+| fairscan                           |                 |
+| fr.gouv.etalab.mastodon (Fedilab?) |                 |
+| grove                              |                 |
+| osmandplus                         |                 |
+
 * Links
+
+** LineageOS
+
++ [[https://wiki.lineageos.org/devices/lake/#known-quirks][Info about lake | LineageOS Wiki]]
++ [[https://wiki.lineageos.org/microg/][How to Install microG | LineageOS Wiki]]
+
+** MicroG
+
++ [[https://github.com/microg/GmsCore/wiki/Downloads][MicroG Downloads]]
 
 ** Repair
 

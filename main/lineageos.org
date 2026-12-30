@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       86e356e8-931f-40f7-9393-13a89c22c00d
-:mtime:    20251227140001
+:mtime:    20261229152235 20251227140001
 :ctime:    20251227140001
 :END:
 #+TITLE: LineageOS
@@ -12,6 +12,11 @@ volunteer led (often you can find unofficial LineageOS versions on XDA forms, us
 
 *ALWAYS* follow the official instructions when flashing ROMs to avoid data lost and bricking your device.
 
++ [[id:2c46e54a-d704-4e7e-bca3-d8c3e042ab43][Android]]
++ [[id:65c60c32-dcc3-4d6b-a074-bb076fd4db24][Motorolla G7 Plus]]
++ [[id:349c1607-ca60-4ea2-bb53-4eb45a0e9189][Motorola G100 XT2125-4]]
+
+
 * Links
 
 + [[https://lineageos.org][LineageOS]]
@@ -19,4 +24,10 @@ volunteer led (often you can find unofficial LineageOS versions on XDA forms, us
 
 ** Devices
 
-+ [[https://wiki.lineageos.org/devices/nio/variant2/][Info about nio | LineageOS Wiki]]
++ [[https://wiki.lineageos.org/devices/lake/#known-quirks][Info about lake | LineageOS Wiki]] (Motorola G7 Play)
++ [[https://wiki.lineageos.org/devices/nio/variant2/][Info about nio | LineageOS Wiki]] (Motorola g100)
+
+** MicroG
+
++ [[https://wiki.lineageos.org/microg/][How to Install microG | LineageOS Wiki]]
++ [[https://github.com/microg/GmsCore/wiki/Downloads][MicroG Downloads]]
