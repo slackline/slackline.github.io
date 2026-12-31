@@ -1,0 +1,13 @@
+*** 2027
+
++ *Goal* Run on average 5km every day.
+
+#+CAPTION: Running Log (2027)
+#+NAME: running-log-2027
+| Date | Route | Distance | Time | Pace | Notes |
+|------+-------+----------+------+------+-------|
+|------+-------+----------+------+------+-------|
+#+TBLFM: $5=uconvert($4/$3, (min+s)/km);#+TBLFM: $5=uconvert($4/$3, (min+s)/km);
+#+begin_src R :session *training-R* :eval yes :exports none :var running_table_2027=running-log-2027  :colnames nil :results output silent
+  running_table_2027 %<>% mutate(distance = as.double(str_replace(Distance, "km", "")))
+#+end_src
