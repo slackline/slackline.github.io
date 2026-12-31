@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       d2ee7cc1-fe3a-4721-9477-7b3f0c975c4b
-:mtime:    20261227083444 20261118214532 20261025174226 20261025135519 20261025120331 20261025104346 20261019220144 20261019082507 20261019071034 20261018085740 20261017195625 20261017072024 20261004181641 20261001230455
+:mtime:    20261231103824 20261227083444 20261118214532 20261025174226 20261025135519 20261025120331 20261025104346 20261019220144 20261019082507 20261019071034 20261018085740 20261017195625 20261017072024 20261004181641 20261001230455
 :ctime:    20261001230455
 :END:
 #+TITLE: LittleFedi
@@ -246,3 +246,7 @@ The [[https://wiki.archlinux.org/title/AUR_submission_guidelines][AUR submission
 ** Design Concepts
 
 + [[https://littleone.littlefedi.social/@stefano/01a2b69e-f460-75ba-8cc1-844bd8bd6166][littleFedi Notes - A universe of our own]]
+
+** Online Safety Act
+
++ [[https://onlinesafetyact.co.uk/ra_my_self_hosted_single_user_mastodon_instance/][Illegal content risk assessment for my self-hosted, single-user, Mastodon instance - OnlineSafetyAct.co.uk]]

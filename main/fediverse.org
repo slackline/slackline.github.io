@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       8178219c-ef79-4b59-ad51-e4204a8f369c
-:mtime:    20261219155316 20261006072032 20261002110334 20260929080853 20260926233104 20251205183323 20250430155456 20250401210413 20240309205745 20231106164927
+:mtime:    20261231123508 20261219155316 20261006072032 20261002110334 20260929080853 20260926233104 20251205183323 20250430155456 20250401210413 20240309205745 20231106164927
 :ctime:    20231106164927
 :END:
 #+TITLE: Fediverse
@@ -50,3 +50,11 @@ it with his personal agenda.
 
 + [[https://rpi0w.stefanomarinelli.it/@stefano/687a61e9-dae7-4ed2-8c2e-94dfe0bd550c][LittleFedi]] looks an interesting project for self-hosting.
 + [[https://gotosocial.org/][GoToSocial]] is "/an ActivityPub social network server, written in Golang/".
+
+** Blogs
+
++ [[https://ginaplat.com/en/posts/20261231-the-future-of-social-media-is-federated/][The future of social media is federated · Gina]]
+
+** Research
+
++ [[https://www.nature.com/articles/s41586-026-10098-2][The political effects of X’s feed algorithm | Nature]]
