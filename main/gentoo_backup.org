@@ -1,27 +1,37 @@
 :PROPERTIES:
 :ID:       2cd95fb8-7268-4ae4-84a0-a688d7b2ad55
-:mtime:    20261230215440 20261230185847 20261230124523 20261230112929
+:mtime:    20270101144909 20270101114238 20270101103050 20261231100203 20261230215440 20261230185847 20261230124523 20261230112929
 :ctime:    20261230112929
 :END:
 #+TITLE: Gentoo Backup
 #+DATE: [2026-12-30 Wed]
 #+FILETAGS: :gentoo:linux:backup:luks:encryption:cloning:
 
-Backing up Gentoo system install to an additional drive.
-
-* Setup
-
-The existing drive is an internal NVMe, the target is also an NVMe but as I've only one slot on the motherboard I've
-housed it in an [[https://icybox.de/en/products/ib-2817m-c32][IcyBox Dual M.2 Enclosure]] (future proofing so I can clone NVMe's with greater ease in the future!)
-
-#+CAPTION: Device, Partition sizes and mount points.
-| Mount Point | Existing                | Target                         |
-|-------------+-------------------------+--------------------------------|
-| ~/~         | ~/dev/nvme0n1p1~ (80G)  | ~/dev/sdg2~ (200G) ~/mnt/nvm2~ |
-| ~/boot~     | ~/dev/nvme0n1p2~ (200M) | ~/dev/sdg1~ (500M) ~/mnt/nvm1~ |
-| ~/home~     | ~/dev/nvme0n1p3~ (80G)  | ~/dev/sdg3~ (1.7T) ~/mnt/nvm3~ |
+Backing up Gentoo system install to an additional encrypted drive then swapping it over.
 
 * Disk Setup
+
+The existing 250GB drive is an internal NVMe, the 2TB target is also an NVMe but as I've only one slot on the
+motherboard I've housed it in an [[https://icybox.de/en/products/ib-2817m-c32][IcyBox Dual M.2 Enclosure]] (future proofing so I can clone NVMe's with greater ease in
+the future!).
+
+#+CAPTION: Device, Partition sizes and mount points.
+| Mount Point | Existing (250GB)        | Target (2TB)       | Mounted at...      |
+|-------------+-------------------------+--------------------+--------------------|
+| ~/~         | ~/dev/nvme0n1p1~ (80G)  | ~/dev/sdg2~ (200G) | ~/mnt/icybox~      |
+| ~/boot~     | ~/dev/nvme0n1p2~ (200M) | ~/dev/sdg1~ (500M) | ~/mnt/icybox/boot~ |
+| ~/home~     | ~/dev/nvme0n1p3~ (80G)  | ~/dev/sdg3~ (1.7T) | ~/mnt/icybox/home~ |
+|             |                         |                    |                    |
+
+On the target drive we need to...
+
+1. Create partitions.
+2. Encrypt partition.
+3. Setup logical volumes within the encrypted partition for ~/~ and ~/home~.
+4. Copy files over from ~/~ and ~/home~ from the old to the new partitions.
+5. Add support for encrypted partitions on the new drive.
+
+Here are the steps taken for each.
 
 ** Partition
 
@@ -30,8 +40,9 @@ later works as does ~gparted~. Rather than creating the partitions directly I cr
 EFI partition for booting from and the remainder of the disk was a Linux LVM which I then encrypted and created logical
 volumes within once unencrypted.
 
+#+CAPTION:
 #+begin_example shell
-kimura /etc # fdisk -l /dev/sdg
+fdisk -l /dev/sdg
 Disk /dev/sdg: 1.86 TiB, 2048408248320 bytes, 4000797360 sectors
 Disk model: VMe SAMSUNG 2048
 Units: sectors of 1 * 512 = 512 bytes
@@ -85,7 +96,12 @@ lvcreate -l 100%FREE -n home kimura
 lvreduce -L -256M kimura/home      # Leave 256Mb for e2scrub as advised
 #+end_example
 
-Format file systems (not required if returning to a chrooted environment to fix things).
+Format file systems (not required if returning to a chrooted environment to fix things). I wanted to go with a small
+blocksize (~-b 1024~)  because the filesystem uses lots of small files, having these larger results in wasted space from
+blocks/inodes that are only partially used. I got complaints about the block size being too small though. A possible
+related issue is discussed [[https://unix.stackexchange.com/questions/688529/why-can-mkfs-ext4-not-create-a-2048-block-size-file-system-on-650-mb-image-file][here]] but that wasn't the case for me, the ~loop0~ devices were ~512~. As a consequence the
+~/mnt/icybox/var~ directory after synchronising was 23G whilst on the existing system where I had used them it was
+12G. Whether this is all attributable to differences in block size I'm unsure.
 
 #+CAPTION: Make filesystem and swap.
 #+begin_example shell
@@ -125,17 +141,36 @@ all files so that the permissions are correct and they are readable by the corre
 [[id:39d2f425-88e3-40a6-86ff-1866d8587221][Rsync]] is the perfect tool for this as it preserves the group and user IDs (see the ~--numeric-ids~ option if
 transferring between systems where the underlying numeric values may differ even if the usernames are the same).
 
-I've a lot of garbage collected overtime so figured I'd exclude some of this so created an `exclude-files.txt`.
+I've a lot of garbage collected overtime so figured I'd exclude some of this so created an
+~exclude-files-home.txt~. Adapt the following as you see fit to exclude the things you don't need to copy over.
 
+#+CAPTION: ~exclude-files-home.txt~
+#+begin_example
+*.iso
+*.cache/R/*
+*.cache/chromium/*
+*.cache/electron/*
+*.cache/opera/*
+*.cache/pip/*
+*.cache/pre-commit/*
+*.cache/python-entrypoints/*
+*.cache/uv/*
+*.cache/virtualenv/*
+*.gradle/*
+*.rustup/*
+*.miniconda3/*
+*.virtualenvs/*
+#+end_example
 
+I then use the above file when synchronising.
 
 #+CAPTION: Copying existing ~/home~ partition
 #+begin_example
 rsync -av /home/* /mnt/icybox/home/. --exclude-from="/path/to/exclude-files-home.txt"
 #+end_example
 
-The Gentoo Wiki on making [[https://wiki.gentoo.org/wiki/Advanced_backup_using_rsnaphot][backups with rsnapshots]] has a useful list of files to exclude, I adapted it to give the
-following list and included ~/home/~ which is backed up to a separate partition.
+For the root partition the Gentoo Wiki on making [[https://wiki.gentoo.org/wiki/Advanced_backup_using_rsnaphot][backups with rsnapshots]] has a useful list of files to exclude, I
+adapted it to give the following list and included ~/home/~ and a number of my ~/mnt/~ directories.
 
 #+CAPTION: Excludes when backing up the root (~/~) partition.
 #+begin_example
@@ -166,7 +201,235 @@ rsync -av / /mnt/icybox/. --exclude-from="/path/to/exclude-files-root.txt"
 #+end_example
 
 
-** To remove
+* Updating Kernel and ~initramfs~
 
-+ ~tmp/entracte~
-+ ~tmp/gentoo/~
+The install on the existing hard drive didn't use encrypted partitions so we need to make sure that both the kernel and
+the ~initramfs~ that is used to boot the filesystem early on have support for LUKS encrypted hard drives.
+
+** ~chroot~ing
+
+We can [[https://wiki.gentoo.org/wiki/Installation/Manual_chrooting][~chroot~]] into the cloned system. I didn't bother copying over DNS as I know everything I need is already
+installed and the ~/etc/resolv.conf~ would work.
+
+#+CAPTION: ~chroot~ into new system
+#+begin_example shell
+mount --types proc /proc /mnt/gentoo/proc
+mount --rbind /sys /mnt/gentoo/sys
+mount --make-rslave /mnt/gentoo/sys
+mount --rbind /dev /mnt/gentoo/dev
+mount --make-rslave /mnt/gentoo/dev
+mount --bind /run /mnt/gentoo/run
+mount --make-slave /mnt/gentoo/run
+test -L /dev/shm && rm /dev/shm && mkdir /dev/shm
+mount --types tmpfs --options nosuid,nodev,noexec shm /dev/shm
+#+end_example
+
+** Kernel
+
+We can ensure the necessary modules are compiled into the kernel using the command line (you can also do this via ~make
+menuconfig~ and using ~/~ to search for the modules and enable them). The options below include some of the
+dependencies, which if themselves are modules will force other components to be built as modules. The support
+/must/ be compiled into the kernel itself, and not built as a module. The output of the final ~grep~ command should show all modules ending with
+~=y~
+
+#+CAPTION: Enabling encryption modules to be built into the kernel.
+#+begin_example
+cd /usr/src/linux
+cp .config .config.before-luks
+scripts/config --enable DAX--enable BLK_DEV_DM --enable DM_CRYPT \
+  --enable CRYPTO_SHA256 --enable CRYPTO_USER_API_HASH --enable CRYPTO_USER_API_SKCIPHER
+make olddefconfig
+grep -E 'CONFIG_(DAX|BLK_DEV_DM|DM_CRYPT|CRYPTO_XTS|CRYPTO_AES|CRYPTO_SHA256|CRYPTO_USER_API_HASH|CRYPTO_USER_API_SKCIPHER|BLK_DEV_NVME|EXT4_FS|ENCRYPTED_KEYS)=' .config
+CONFIG_BLK_DEV_NVME=y
+CONFIG_BLK_DEV_DM=y
+CONFIG_DAX=y
+CONFIG_DM_CRYPT=y
+CONFIG_EXT4_FS=y
+CONFIG_ENCRYPTED_KEYS=y
+CONFIG_CRYPTO_AES=y
+CONFIG_CRYPTO_XTS=y
+CONFIG_CRYPTO_SHA256=y
+CONFIG_CRYPTO_USER_API_HASH=y
+CONFIG_CRYPTO_USER_API_SKCIPHER=y
+#+end_example
+
+At the same time we can make sure that USB keyboards will be detected and work early on in the boot process. These too
+should all be compiled in to the kernel (i.e. end with ~=y~).
+
+#+CAPTION: Checking USB input is built into the kernel
+#+begin_example
+grep -E 'CONFIG_(HID_GENERIC|USB_HID|USB_XHCI_HCD)=' /usr/src/linux/.config
+CONFIG_HID_GENERIC=y
+CONFIG_USB_HID=y
+CONFIG_USB_XHCI_HCD=y
+#+end_example
+
+Once everything is enabled we rebuild the kernel and copy it to the ~/boot~ drive.
+
+#+CAPTION: Building and copying the kernel
+#+begin_example shell
+make -j"$(nproc)"
+make modules_install
+emerge @x11-module-rebuild
+emerge @module-rebuild
+cp arch/x86/boot/bzImage /boot/vmlinuz-7.4.0
+#+end_example
+
+You can always check what is built into the kernel by checking ~/lib/modules/<kernel-version>/modules.builtin~. For
+example...
+
+#+CAPTION: Checking whether modules are built into the kernel
+#+begin_example
+grep -E 'dm-(mod|crypt)\.ko' /lib/modules/7.4.0-gentoo/modules.builtin
+
+#+end_example
+
+** GRUB and ~initramfs~
+
+~initramfs~[fn::The [[https://wiki.gentoo.org/wiki/Initramfs][Initial RAM File System]] that is used early in the boot process before the systems init process
+starts.] needs building with support for LUKS. The configuration file for [[https://wiki.gentoo.org/wiki/GRUB][GRUB]] lives in ~/etc/default/grub~ and the key
+line we are looking for is ~GRUB_CMDLINE_LINUX~. We need to know the ~luksUUID~ of the encrypted partition (~/dev/sde2~)
+
+#+CAPTION: Setting up GRUB to unlock the encrypted partition
+#+begin_example shell
+LUKS_UUID=$(cryptsetup luksUUID /dev/nvme0n1p2)
+echo "\nLUKS_UUID : ${LUKS_UUID}\n"      # must print a UUID; stop if it's empty
+
+LUKS_UUID : facf3462-90db-4f2f-99d0-cb6167efacca
+
+sed -i "s/^GRUB_CMDLINE_LINUX=\"/&crypt_root=UUID=${LUKS_UUID} /" /etc/default/grub
+grep GRUB_CMDLINE /etc/default/grub
+
+GRUB_CMDLINE_LINUX="crypt_root=UUID=facf3462-90db-4f2f-99d0-cb6167efacca dolvm domdadm rootfstype=ext4"
+#+end_example
+
+We now use [[https://wiki.gentoo.org/wiki/Genkernel][~genkernel~]] to build the ~initramfs~ with encryption support. You can do this permanently by editing
+~/etc/genkernel.conf~ and setting ~LUKS="yes"~ along with other options ~LVM="yes"~ and ~MDADM="yes"~
+
+#+CAPTION: Enabling LUKS, LVM and RAID supportoptions for ~genkernel~
+#+begin_example conf
+  LUKS="yes"
+  LVM="yes"
+  MDADM="yes"
+#+end_example
+
+Now build the ~initramfs~, in theory the options set above in ~/etc/genkernel.conf~ will be respected, but there is no
+harm in being explicit and specifying them on the command line[fn::I use a [[https://codeberg.org/slackline/dotfiles/src/branch/master/.local/bin/kernel-update][script]] to update my system so added the
+~--luks~ flag to the relevant [[https://codeberg.org/slackline/dotfiles/src/commit/83d9e8e3d4f232deeb25e20ee8553a0f41c14f01/.local/bin/kernel-update#L128][line]].].
+
+#+CAPTION: Building and copying ~initramfs~ and checking it has ~cryptsetup~ and ~lvm~ support
+#+begin_example
+genkernel --luks --mdadm --lvm --busybox initramfs
+mv /boot/initramfs-7.4.0-gentoo.img /boot/initramfs-7.4.0.img
+
+# untar the initramfs and scan it for sbin/cryptsetup and sbin/lvm binaries
+bsdtar -tf /boot/initramfs-7.4.0.img | grep -E 'sbin/(cryptsetup|lvm)$'
+
+sbin/cryptsetup
+sbin/lvm
+usr/sbin/lvm
+#+end_example
+
+Finally we make and install the kernel images with GRUB.
+
+#+CAPTION: Installing kernel and initramfs with GRUB
+#+begin_example
+grub-mkconfig -o /boot/grub/grub.cfg
+grub-install --boot-directory=/boot /dev/nvme0n1 --target=i386-pc
+#+end_example
+
+** Switching drives and rebooting
+
+We can now exit the ~chroot~, unmount all drives and physically swap the old drive out and replace it with the new drive
+on the motherboard and reboot.
+
+
+#+CAPTION: Exiting ~chroot~, unmounting drives and rebooting
+#+begin_example
+exit
+umount -R /mnt/icybox
+shutdown -h now
+#+end_example
+
+After swapping over the drives and making sure they are seated properly I was hoping the system would boot.
+
+** Not quite!
+
+Unfortunately it wasn't that simple, on booting I got to GRUB and it complained about ~/grub/i386-pc/normal.mod not
+found~. This is because I use the older BIOS system of booting rather than newer UEFI and such drives need a BIOS boot
+partition to be present. This only needs to be very small and looking back at the physical partitions made on the new
+drive we can see that the ~/dev/sde1~ (which will become ~/dev/nvme0n1p1~ once installed) starts at sector ~2048~. The
+first sector (~0~ 512B) is a dummy partition table so that old tools don't think the disk is empty. The next sector
+(~1~) holds the GPT header and sectors ~2-33~ hold the GPT partition entries. Sectors ~34-2047~ are unused and we can
+create a boot partition there.
+
+*IMPORTANT* I didn't want to bother switching the drives around again so I placed the old 250GB drive in the Icybox and
+from my computers BIOS booted from that. This meant the OS was running from `/dev/sde` and the new 2TB drive is now
+located at ~/dev/nvme0n1~.
+
+The following commands use ~sgdisk~ from the ~sys-apps/gptfdisk~ package. The ~-t~ flag allows setting the partition
+type in the form ~partition:type~ (~partition~ is the number; ~type~ is ~sgdisk~'s code for the partition type). The
+~-a~ flag states which sector to align the partition with and takes a numeric argument. ~-n~ creates a new partition
+with arguments ~number:start:end~ with ~number~ representing the partition number and ~start/end~ representing the start
+and end sectors.
+
+The following relabels the first partition and creates a third partition to hold the necessary BIOS boot partition.
+
+#+CAPTION: Creating BIOS boot partition
+#+begin_example
+sgdisk -t1:8300 /dev/nvme0n1                    # Change the label of the first partition to 'Linux filesystem'
+sgdisk -a1 -n3:34:2047 -t3:ef02 /dev/nvme0n1    # Create the BIOS partition
+partprobe /dev/nvme0n1                          # Tell the OS partitions have changed
+sgdisk -p /dev/nvme0n1                          # Print out the current partition scheme
+#+end_example
+
+We then ~chroot~ into the mounted partitions again and reinstall GRUB which will write to this BIOS partition
+
+#+CAPTION: ~chroot~ and reinstall GRUB
+#+begin_example
+cryptsetup open /dev/nvme0n1p2 cryptlvm
+vgchange -ay kimura
+mount /dev/kimura/root /mnt/icybox
+mount /dev/kimura/home /mnt/icybox/home
+mount /dev/nvme0n1p1 /mnt/icybox/boot
+cp -a /root/boot-backup/. /mnt/icybox/boot/
+
+mount --types proc /proc /mnt/icybox/proc
+mount --rbind /sys /mnt/icybox/sys
+mount --make-rslave /mnt/icybox/sys
+mount --rbind /dev /mnt/icybox/dev
+mount --make-rslave /mnt/icybox/dev
+mount --bind /run /mnt/icybox/run
+mount --make-slave /mnt/icybox/run
+chroot /mnt/icybox /bin/bash
+source /etc/profile
+grub-install --target=i386-pc --boot-directory=/boot /dev/nvme0n1
+grub-mkconfig -o /boot/grub/grub.cfg
+#+end_example
+
+*** One more thing
+
+The final thing to make sure is correct is that the ~/etc/fstab~ points to the new devices.
+
+#+CAPTION: Setting partitions to be mounted in ~/etc/fstab~
+#+begin_example
+/dev/mapper/kimura-root                     /       ext4    noatime             0 1
+/dev/mapper/kimura-home                     /home   ext4    noatime,users,exec  0 4
+UUID=0b3465f4-36db-4f91-bb41-b29579a6dc37   /boot   ext4    noatime,rw,users    1 2
+#+end_example
+
+** Reboot and try again 🤞
+
+Reboot and see if everything works 🤞. This time things worked as expected, I saw the themed GRUB prompt and could
+select which kernel to boot (from the new larger NVMe) and I was prompted for the LUKS password. Entering it unlocked
+the root (~/~) and home (~/home~) partitions were decrypted and the system booted fine, it even seemed a fair bit faster
+than normal. 😀
+
+* Conclusion
+
+Pleased to say this worked and I know have a newer, larger and faster NVMe root and home drive that is encrypted.
+
+I need to remember how to get my BIOS to boot from the NVMe drive, currently I have to enter the boot menu and select
+the drive to boot from. I think I might have handled this in the past and have set things up such that booting is off of
+another hard drive initially but this invokes booting from the old NVMe so will need updating. Just got to find where I
+kept my notes on this originally (it was about eight years ago!).
