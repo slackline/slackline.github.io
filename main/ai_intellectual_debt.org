@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       94b41c4f-fbcf-4125-be76-1b905e358c56
-:mtime:    20261226192810
+:mtime:    20270101203038 20261226192810
 :ctime:    20261226192810
 :END:
 #+TITLE: AI Intellectual Debt
@@ -9,6 +9,8 @@
 
 Links on learning and intellectual debt incurred from AI
 
++ <2027-01-01 Fri> [[https://arxiv.org/abs/2506.08872][Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing
+  Task]]
 + <2026-12-22 Tue> [[https://medium.com/berkman-klein-center/from-technical-debt-to-intellectual-debt-in-ai-e05ac56a502c][Intellectual Debt: With Great Power Comes Great Ignorance | by Jonathan Zittrain]]
 + <2026-12-08 Tue> [[https://www.noemamag.com/intellectual-debt-after-generative-ai/][Intellectual Debt After Generative AI]]
 + [[https://datavizf25.classes.andrewheiss.com/news/2025-12-10_faqs_week-15.html][Andrew Heiss Data Visualisation with R FAQs]] - has a great overview of why you need to learn to code before you can use
