@@ -4,9 +4,10 @@
 
 #+CAPTION: Running Log (2027)
 #+NAME: running-log-2027
-| Date | Route | Distance | Time | Pace | Notes |
-|------+-------+----------+------+------+-------|
-|------+-------+----------+------+------+-------|
+| Date                   | Route                  | Distance | Time        | Pace | Notes                                                                                                                                                   |
+|------------------------+------------------------+----------+-------------+------+---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [2027-01-02 Sat 10:24] | Gleadless Valley loop. | 10.47km  | 59min + 28s |      | Still feeling slow and breathing not great, not raising my legs and pushing as hard as I used to. Couple of pauses, was cold and slippery this morning. |
+|------------------------+------------------------+----------+-------------+------+---------------------------------------------------------------------------------------------------------------------------------------------------------|
 #+TBLFM: $5=uconvert($4/$3, (min+s)/km);#+TBLFM: $5=uconvert($4/$3, (min+s)/km);
 #+begin_src R :session *training-R* :eval yes :exports none :var running_table_2027=running-log-2027  :colnames nil :results output silent
   running_table_2027 %<>% mutate(distance = as.double(str_replace(Distance, "km", "")))

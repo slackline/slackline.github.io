@@ -1,6 +1,6 @@
 :PROPERTIES:
 :ID:       281401b5-a6db-466b-b267-41d8099ba973
-:mtime:    20260928080706 20240731223421
+:mtime:    20270102102457 20260928080706 20240731223421
 :ctime:    20240731223421
 :END:
 #+TITLE: RSS
@@ -8,8 +8,10 @@
 
 I used to use Google Reader to keep abreast of topics via RSS feeds. Alas Google killed it as it ruined their business
 model of tracking people and serving up their ad-sponsored content. I tried a few alternative source but settled on
-hosting my own [[https://freshrss.nshephard.dev/][FreshRSS feed]] using the [[id:f277da12-5d6d-46e3-a49c-7bda9254d469][FOSS]] software [[https://www.freshrss.org/][FreshRSS]]. It's great, and has bought me back to the joy of hosting
-and reading blogs.
+hosting my own [[https://freshrss.nshephard.dev/][FreshRSS feed]] using the [[id:f277da12-5d6d-46e3-a49c-7bda9254d469][FOSS]] software [[https://www.freshrss.org/][FreshRSS]]. It's great, and has bought me back to the joy of reading
+blogs. On Android I use the [[https://github.com/ReadYouApp/ReadYou/][ReadYou]] app to follow my FreshRSS feed, whilst on desktop its possible to use [[id:c5b2b8ae-46fc-4d91-8227-7116c7885de4][Emacs Elfeed]]
+which means all my RSS feeds go through FreshRSS instead of having to keep a mobile and Emacs based list of feeds to
+follow in sync with each other.
 
 * Links
 
